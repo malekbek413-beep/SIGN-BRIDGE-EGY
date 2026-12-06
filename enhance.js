@@ -94,18 +94,22 @@
   const consentInput = $('#aiParentConsent');
   const configState = $('#aiConfigState');
   const providerLabel = $('#aiProviderName');
-  fetch('/api/config').then(response => response.ok ? response.json() : null).then(config => {
-    if (!config) { configState.textContent = 'الخادم غير متصل؛ إجابات الدروس المحلية متاحة.'; return; }
-    aiEnabled = config.enabled === true;
-    aiProviderName = config.providerName || aiProviderName;
-    if (aiEnabled) {
-      providerLabel.textContent = aiProviderName;
-      consentRow.hidden = false;
-      configState.textContent = 'المساعد الذكي جاهز. لا يُرسل السؤال إلا بعد موافقة وليّ الأمر.';
-    } else {
-      configState.textContent = 'المساعد الذكي غير مهيّأ. استخدم الإجابات التعليمية المحلية إلى أن يضبط المسؤول خدمة الخادم.';
-    }
-  }).catch(() => { configState.textContent = 'الخادم غير متصل؛ إجابات الدروس المحلية متاحة.'; });
+  if (location.hostname.endsWith('.github.io')) {
+    configState.textContent = 'المساعد الذكي غير مهيّأ على النسخة العامة بعد؛ إجابات الدروس المحلية متاحة الآن.';
+  } else {
+    fetch('/api/config').then(response => response.ok ? response.json() : null).then(config => {
+      if (!config) { configState.textContent = 'الخادم غير متصل؛ إجابات الدروس المحلية متاحة.'; return; }
+      aiEnabled = config.enabled === true;
+      aiProviderName = config.providerName || aiProviderName;
+      if (aiEnabled) {
+        providerLabel.textContent = aiProviderName;
+        consentRow.hidden = false;
+        configState.textContent = 'المساعد الذكي جاهز. لا يُرسل السؤال إلا بعد موافقة وليّ الأمر.';
+      } else {
+        configState.textContent = 'المساعد الذكي غير مهيّأ. استخدم الإجابات التعليمية المحلية إلى أن يضبط المسؤول خدمة الخادم.';
+      }
+    }).catch(() => { configState.textContent = 'الخادم غير متصل؛ إجابات الدروس المحلية متاحة.'; });
+  }
   consentInput.onchange = () => { aiConsent = consentInput.checked; };
 
   async function submitQuestion(question) {
