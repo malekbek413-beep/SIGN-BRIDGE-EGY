@@ -104,7 +104,7 @@ img { display: block; max-width: 100%; }
 .hero-points span { display: inline-flex; align-items: center; gap: 7px; }
 .hero-points i { color: var(--cyan); font-size: 12px; font-style: normal; }
 
-.hero-visual { position: relative; isolation: isolate; padding: 19px 10px 29px; }
+.hero-visual { position: relative; isolation: isolate; overflow: clip; padding: 19px 10px 29px; }
 .visual-glow { position: absolute; z-index: -1; inset: 5% 4% 0; border-radius: 50%; background: rgba(126, 64, 209, .3); filter: blur(72px); }
 .mascot-frame {
   position: relative; z-index: 1; overflow: hidden; width: 100%; margin: 0;

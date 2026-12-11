@@ -307,7 +307,7 @@
   function updateProgress() {
     const amount = roundQuestions.length ? (questionIndex / roundQuestions.length) * 100 : 0;
     byId("quizProgressBar").style.width = amount + "%";
-    byId("quizProgressText").textContent = roundQuestions.length ? "السؤال " + digits[Math.min(questionIndex, 9)] + " من ٥" : "جولة جديدة";
+    byId("quizProgressText").textContent = roundQuestions.length ? "السؤال " + digits[Math.min(questionIndex + 1, 9)] + " من ٥" : "جولة جديدة";
     byId("quizNumber").textContent = "التحدّي " + digits[Math.min(roundNumber, 9)];
   }
 
