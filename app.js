@@ -481,5 +481,36 @@
     menuToggle.setAttribute("aria-label", "فتح القائمة");
   }));
 
+  const signBotFrame = byId("signBotFrame");
+  let pendingBotTab = "";
+  let pendingBotText = "";
+  function sendSignBotMessage(message) {
+    if (signBotFrame.contentWindow) {
+      signBotFrame.contentWindow.postMessage(message, window.location.origin);
+    }
+  }
+  $$("[data-sign-tool]").forEach((link) => link.addEventListener("click", () => {
+    pendingBotTab = link.dataset.signTool;
+    sendSignBotMessage({ type: "signbot:tab", tab: pendingBotTab });
+  }));
+  byId("nameSignForm").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const name = cleanText(byId("signName").value).slice(0, 24);
+    if (!name) return;
+    pendingBotText = name;
+    sendSignBotMessage({ type: "signbot:name", text: name });
+    byId("sign-tools").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  signBotFrame.addEventListener("load", () => {
+    if (pendingBotTab) sendSignBotMessage({ type: "signbot:tab", tab: pendingBotTab });
+    if (pendingBotText) sendSignBotMessage({ type: "signbot:name", text: pendingBotText });
+  });
+  window.addEventListener("message", (event) => {
+    if (event.source !== signBotFrame.contentWindow || event.origin !== window.location.origin) return;
+    if (!event.data || event.data.type !== "signbot:resize") return;
+    const height = Number(event.data.height);
+    if (Number.isFinite(height)) signBotFrame.style.height = Math.min(Math.max(height + 8, 700), 10000) + "px";
+  });
+
   configureChatService();
 })();
