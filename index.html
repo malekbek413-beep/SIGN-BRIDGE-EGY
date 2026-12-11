@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261211-8">
+  <link rel="stylesheet" href="styles.css?v=20261211-9">
 </head>
 <body>
   <header class="site-header">
@@ -95,13 +95,6 @@
             <div><span class="chat-status-dot"></span><b>مساعد التعلّم</b><small id="chatMode">إجابات تعليمية</small></div>
             <button class="clear-chat" id="clearChat" type="button" aria-label="مسح المحادثة">محادثة جديدة ↻</button>
           </div>
-          <div class="gemini-launch-row">
-            <a class="gemini-launch" href="https://share.gemini.google/uu2MyPf4PThc" target="_blank" rel="noopener noreferrer">
-              <span class="gemini-launch-icon" aria-hidden="true">✦</span>
-              <span class="gemini-launch-copy"><b>افتح بوت Gemini الذي أرسلته</b><small>يفتح خارج الموقع، وقد يطلب تسجيل الدخول إلى Google. لا تكتب فيه معلومات خاصة.</small></span>
-              <span class="gemini-launch-arrow" aria-hidden="true">↗</span>
-            </a>
-          </div>
           <div class="chat-log" id="chatLog" aria-live="polite" aria-relevant="additions text">
             <article class="chat-message bot-message">
               <span class="message-avatar boy-avatar" aria-hidden="true">و</span>
@@ -141,12 +134,6 @@
         </div>
       </div>
       <div class="sign-tools-card">
-        <nav class="sign-tool-shortcuts" aria-label="أدوات البوت">
-          <a href="#sign-tools" data-sign-tool="translator">⌨️ اكتب وترجم</a>
-          <a href="#sign-tools" data-sign-tool="voice">🎙️ المايك</a>
-          <a href="#sign-tools" data-sign-tool="camera">📷 الكاميرا</a>
-          <a href="#sign-tools" data-sign-tool="dictionary">📖 القاموس</a>
-        </nav>
         <form class="name-sign-form" id="nameSignForm">
           <label for="signName">عايز تشوف تهجئة اسمك؟ اكتبه هنا</label>
           <div class="name-sign-controls">
@@ -155,8 +142,8 @@
           </div>
           <small>ستظهر حروف الاسم كرسوم يد تجريبية، وليست ترجمة معتمدة للاسم بلغة الإشارة.</small>
         </form>
-        <iframe class="sign-bot-frame" id="signBotFrame" src="sign-x-assistant.html?v=20261211-2" title="أدوات SIGN X: الترجمة التجريبية والمايك والكاميرا والقاموس" allow="camera; microphone" referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe>
-        <p class="sign-tool-note">تنبيه تعليمي: قاموس الحركات ورسوم اليد في البوت المرفق تجريبية ولم تُراجع على القاموس المصري الموحد؛ لا تعتمد عليها لترجمة حقيقية أو للتواصل في موقف مهم. <a href="https://naid.gov.eg/en/assistive/unified-sign-language-dictionary" target="_blank" rel="noopener noreferrer">افتح القاموس الإشاري الموحد على موقع NAID ↗</a> المايك يكتب ما يلتقطه المتصفح ثم يعرض محاكاة محلية. تحليل الكاميرا غير متاح على الاستضافة الحالية؛ الفيديو للمعاينة فقط.</p>
+        <iframe class="sign-bot-frame" id="signBotFrame" src="sign-x-assistant.html?v=20261211-4" title="أدوات SIGN X: إدخال نص وصوت وكاميرا وقاموس تجريبي" allow="camera; microphone" referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe>
+        <p class="sign-tool-note">أدوات الصوت والكاميرا تعتمد على سماح المتصفح؛ معالجة الصوت تختلف حسب المتصفح. تحليل صورة الكاميرا يرسل لقطة واحدة إلى خادم الموقع وخدمة Gemini بعد موافقة ولي الأمر والضغط على التحليل. النتائج تجريبية ولا تمثل ترجمة معتمدة. <a href="https://naid.gov.eg/en/assistive/unified-sign-language-dictionary" target="_blank" rel="noopener noreferrer">القاموس الإشاري الموحد من NAID ↗</a></p>
       </div>
     </section>
 
@@ -214,6 +201,7 @@
   </footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="config.js?v=20261211-2"></script>
-  <script src="app.js?v=20261211-3"></script>
+  <script src="app.js?v=20261211-4"></script>
 </body>
 </html>
+
