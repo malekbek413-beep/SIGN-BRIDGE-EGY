@@ -1511,7 +1511,7 @@
           'not-allowed': 'اسمح للمتصفح باستخدام الميكروفون، ثم جرّب مرة أخرى.',
           'service-not-allowed': 'خدمة التعرّف الصوتي غير متاحة لهذا الموقع أو المتصفح.',
           'audio-capture': 'لم يتم العثور على ميكروفون يعمل على هذا الجهاز.',
-          'network': 'خدمة التعرّف الصوتي تحتاج اتصالاً بالإنترنت.',
+          'network': 'تعذّر اتصال خدمة الإملاء الصوتي في المتصفح. جرّب Chrome أو Edge، أو اكتب النص بدل الإملاء.',
           'no-speech': 'لم أسمع كلامًا واضحًا. قرّب الميكروفون وتحدث مرة أخرى.'
         };
         showToast(messages[e.error] || 'تعذر التقاط الصوت. راجع صلاحية الميكروفون ودعم المتصفح.', 'error');
@@ -1666,8 +1666,8 @@
         return;
       }
       if (!apiBase) {
-        displayCameraRecognitionResult('الخادم غير متصل', 'AI server unavailable', 'معاينة الكاميرا تعمل. تحليل الإشارة يحتاج إلى إعداد خادم آمن للموقع.');
-        showToast('الكاميرا تعمل، لكن خادم تحليل الصور لم يُضبط بعد.', 'error');
+        displayCameraRecognitionResult('خادم التحليل غير مربوط', 'Analysis server not configured', 'معاينة الكاميرا تعمل، لكن خدمة تحليل الإشارة لم تُنشر بعد. هذا لا يعني أن الموقع بلا إنترنت.');
+        showToast('الموقع متصل؛ تحليل الكاميرا يحتاج ربط خادم الذكاء الاصطناعي.', 'error');
         return;
       }
       if (isAnalyzing) return;
@@ -1704,15 +1704,15 @@
         displayCameraRecognitionResult(data.arabic, data.english, data.explanation);
       } catch (error) {
         const messages = {
-          assistant_not_configured: 'خادم الذكاء الاصطناعي يحتاج إعداد مفتاحه السري أولاً.',
-          vision_unavailable: 'خدمة التحليل لم تستجب الآن. جرّب مرة أخرى بعد قليل.',
+          assistant_not_configured: 'خادم التحليل يحتاج إعداد مفتاح Gemini السري في الاستضافة.',
+          vision_unavailable: 'تعذر اتصال خادم التحليل بخدمة Gemini. راجع إعداد الخادم.',
           rate_limited: 'وصلنا لحد المحاولات السريع. انتظر دقيقة ثم جرّب مرة أخرى.',
           invalid_vision_response: 'وصل رد غير مفهوم من خدمة التحليل. جرّب مرة أخرى.'
         };
         displayCameraRecognitionResult(
           'لم يكتمل التحليل',
           'Try again',
-          messages[error.message] || 'تحقق من اتصال الخادم، ووضوح اليد والإضاءة، ثم جرّب مرة أخرى.'
+          messages[error.message] || 'تعذر الوصول إلى خادم تحليل الإشارة؛ اتصال الموقع نفسه لا يعني أن الخادم أُعدّ.'
         );
       } finally {
         isAnalyzing = false;
@@ -1929,7 +1929,7 @@
       renderDictionary();
       const cameraConsent = document.getElementById('cameraConsent');
       if (!apiBase) {
-        document.getElementById('detectedDetailsText').textContent = 'معاينة الكاميرا تعمل. تحليل Gemini يحتاج ربط خادم آمن بالموقع.';
+        document.getElementById('detectedDetailsText').textContent = 'الموقع متصل. معاينة الكاميرا تعمل، لكن تحليل الإشارة يحتاج خادمًا آمنًا لم يُربط بعد.';
       }
       cameraConsent.addEventListener('change', () => {
         const enabled = isCameraActive && cameraConsent.checked;
