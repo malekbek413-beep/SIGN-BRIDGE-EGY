@@ -211,6 +211,21 @@ img { display: block; max-width: 100%; }
 .quick-asks button:hover { border-color: rgba(141, 220, 255, .58); color: #effbff; background: rgba(49, 103, 122, .19); }
 .bot-disclaimer { margin: 8px 0 0; color: #8e8499; font-size: 9px; line-height: 1.7; }
 
+.sign-tools-section { padding-top: 105px; }
+.sign-tools-card { overflow: hidden; border: 1px solid var(--line-strong); border-radius: 22px; background: rgba(12, 9, 20, .82); box-shadow: 0 22px 60px rgba(0, 0, 0, .25); }
+.sign-tool-shortcuts { display: flex; flex-wrap: wrap; gap: 8px; padding: 15px 18px; border-bottom: 1px solid var(--line); background: rgba(61, 39, 88, .26); }
+.sign-tool-shortcuts a { padding: 8px 12px; border: 1px solid rgba(189, 160, 226, .18); border-radius: 10px; color: #ddd0ef; background: rgba(96, 69, 128, .2); font-size: 11px; font-weight: 800; }
+.sign-tool-shortcuts a:hover, .sign-tool-shortcuts a:focus-visible { border-color: rgba(116, 215, 255, .55); color: #fff; background: rgba(103, 69, 150, .38); }
+.name-sign-form { display: grid; gap: 8px; padding: 17px 20px; border-bottom: 1px solid var(--line); }
+.name-sign-form > label { color: #f2eaff; font-size: 13px; font-weight: 800; }
+.name-sign-controls { display: flex; gap: 9px; }
+.name-sign-controls input { min-width: 0; flex: 1; padding: 10px 12px; border: 1px solid rgba(190, 164, 228, .23); border-radius: 10px; color: #fff; background: rgba(14, 10, 23, .88); outline: none; }
+.name-sign-controls input:focus { border-color: #b995ef; }
+.name-sign-controls .button { flex: 0 0 auto; padding: 9px 13px; }
+.name-sign-form small, .sign-tool-note { margin: 0; color: #b2a8bf; font-size: 10px; line-height: 1.8; }
+.sign-bot-frame { display: block; width: 100%; height: 1500px; border: 0; background: transparent; }
+.sign-tool-note { padding: 12px 18px 16px; border-top: 1px solid var(--line); background: rgba(37, 26, 52, .48); }
+
 .quiz-section { padding-top: 105px; }
 .quiz-heading { align-items: center; }
 .star-score { display: flex; align-items: center; gap: 6px; padding: 8px 13px; border: 1px solid rgba(242, 190, 107, .26); border-radius: 12px; color: #f3d28e; background: rgba(90, 62, 25, .19); }
@@ -307,7 +322,7 @@ img { display: block; max-width: 100%; }
   .welcome-wave { flex-basis: 31px; width: 31px; height: 31px; font-size: 16px; }
   .welcome-banner p { font-size: 10px; line-height: 1.7; }
   .banner-spark { font-size: 10px; letter-spacing: 2px; }
-  .learning-section, .quiz-section { padding-top: 70px; }
+  .learning-section, .sign-tools-section, .quiz-section { padding-top: 70px; }
   .section-heading { align-items: flex-start; gap: 10px; margin-bottom: 17px; }
   .section-heading h2 { font-size: 24px; line-height: 1.5; }
   .section-heading > div > p { max-width: 92%; font-size: 10px; line-height: 1.8; }
@@ -332,6 +347,15 @@ img { display: block; max-width: 100%; }
   .quick-asks { gap: 5px; }
   .quick-asks button { font-size: 8px; }
   .bot-disclaimer { margin-bottom: 10px; }
+  .sign-tools-card { border-radius: 16px; }
+  .sign-tool-shortcuts { gap: 6px; padding: 10px; }
+  .sign-tool-shortcuts a { padding: 7px 9px; font-size: 9px; }
+  .name-sign-form { padding: 12px; }
+  .name-sign-form > label { font-size: 11px; }
+  .name-sign-controls { flex-wrap: wrap; }
+  .name-sign-controls input { flex-basis: 50%; font-size: 11px; }
+  .name-sign-controls .button { font-size: 10px; }
+  .sign-tool-note { padding: 10px 12px 12px; font-size: 9px; }
   .quiz-heading { align-items: center; }
   .star-score { gap: 4px; padding: 6px 8px; }
   .star-score > span { font-size: 14px; }.star-score b { font-size: 13px; }.star-score small { font-size: 8px; }
