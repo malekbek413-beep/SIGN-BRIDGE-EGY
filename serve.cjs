@@ -206,7 +206,7 @@ function publicFile(urlPath) {
   else if (pathname.startsWith("/SIGN-BRIDGE-EGY/")) pathname = pathname.slice("/SIGN-BRIDGE-EGY".length);
   if (pathname === "/") pathname = "/index.html";
   const relative = pathname.replace(/^[/\\]+/, "");
-  if (!/^(index\.html|styles\.css|app\.js|config\.js|assets\/we-mascots-2026\.jpeg|assets\/we-purple-background\.jpeg)$/.test(relative)) return null;
+  if (!/^(index\.html|styles\.css|app\.js|config\.js|sign-x-assistant\.html|assets\/we-mascots-2026\.jpeg|assets\/we-purple-background\.jpeg)$/.test(relative)) return null;
   return path.join(ROOT, relative);
 }
 
@@ -256,7 +256,7 @@ const server = http.createServer(async (request, response) => {
       "Cache-Control": extension === ".html" ? "no-cache" : "public, max-age=3600",
       "X-Content-Type-Options": "nosniff",
       "Referrer-Policy": "strict-origin-when-cross-origin",
-      "Permissions-Policy": "camera=(), microphone=(self)"
+      "Permissions-Policy": "camera=(self), microphone=(self)"
     });
     response.end(request.method === "HEAD" ? undefined : content);
   });
