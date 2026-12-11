@@ -613,6 +613,7 @@
             <p class="text-xs sm:text-sm text-slate-400 mt-1">
               اضغط على كلمة أو حرف لعرض رسم يد تجريبي؛ المحتوى غير مراجع من مختص.
             </p>
+            <a class="inline-block mt-2 text-xs font-bold text-cyan-300 underline" href="https://naid.gov.eg/en/assistive/unified-sign-language-dictionary" target="_blank" rel="noopener noreferrer">افتح القاموس الإشاري الموحد الرسمي على NAID ↗</a>
           </div>
 
           <!-- Search Input -->
@@ -1151,11 +1152,11 @@
           signSequence.push({
             type: 'word',
             label: currentSignMode === 'EG' ? matchedPhrase.ar : matchedPhrase.en,
-            subLabel: `${matchedPhrase.emoji} إشارة كاملة (${matchedPhrase.ar} / ${matchedPhrase.en})`,
-            pose: matchedPhrase.pose,
-            rotZ: matchedPhrase.rotZ || 0,
-            motion: matchedPhrase.motion || 'pulse',
-            desc: currentSignMode === 'EG' ? matchedPhrase.descAr : matchedPhrase.descEn
+            subLabel: 'اسم الكلمة · عرض تجريبي غير موثّق',
+            pose: [0, 0, 0, 0, 0],
+            rotZ: 0,
+            motion: 'none',
+            desc: 'هذا الشكل لا يمثل إشارة معتمدة. حركة الكلمة تحتاج مرجعاً راجعه مختص.'
           });
           i += wordsConsumed;
         } else {
@@ -1168,22 +1169,22 @@
               signSequence.push({
                 type: 'letter',
                 label: `حرف (${char})`,
-                subLabel: 'تهجئة بالإشارة العربية 🇪🇬',
-                pose: info.pose,
-                rotZ: info.rotZ,
+                subLabel: 'حرف عربي · رسم توضيحي فقط',
+                pose: [0, 0, 0, 0, 0],
+                rotZ: 0,
                 motion: 'none',
-                desc: info.desc
+                desc: 'هذا الشكل لا يمثل إشارة معتمدة للحرف. راجع معلماً مختصاً أو قاموساً موثوقاً.'
               });
             } else if (ASL_ALPHABET[upperChar]) {
               const info = ASL_ALPHABET[upperChar];
               signSequence.push({
                 type: 'letter',
                 label: `Letter (${upperChar})`,
-                subLabel: 'ASL Fingerspelling 🇺🇸',
-                pose: info.pose,
-                rotZ: info.rotZ,
+                subLabel: 'حرف لاتيني · رسم توضيحي فقط',
+                pose: [0, 0, 0, 0, 0],
+                rotZ: 0,
                 motion: 'none',
-                desc: info.desc
+                desc: 'هذه الرسمة لا تؤكد شكل الحرف في لغة الإشارة الأمريكية.'
               });
             }
           }
@@ -1238,8 +1239,7 @@
       document.getElementById('activeCharDisplay').textContent = step.label;
       document.getElementById('activeSubLabel').textContent = step.subLabel;
       document.getElementById('gestureInstructionText').textContent = step.desc;
-      document.getElementById('currentSignTypeBadge').textContent =
-        step.type === 'word' ? '✨ إشارة كلمة كاملة' : '🔤 تهجئة حرف';
+      document.getElementById('currentSignTypeBadge').textContent = '🧪 عرض توضيحي غير موثّق';
 
       // Animate Articulated SVG Hand Fingers
       // pose = [thumb, index, middle, ring, pinky] -> 0: straight, 1: half-bent, 2: folded
@@ -1620,39 +1620,39 @@
       let items = [];
 
       // Combine Phrases + Alphabets
-      COMMON_PHRASES_DB.forEach(p => {
+      COMMON_PHRASES_DB.filter(p => p.category !== 'emergency').forEach(p => {
         items.push({
           titleAr: p.ar,
           titleEn: p.en,
           category: p.category,
-          badge: 'كلمة / عبارة',
+          badge: 'كلمة · تجريبي',
           emoji: p.emoji,
-          desc: currentSignMode === 'EG' ? p.descAr : p.descEn,
+          desc: 'اسم للكلمة للبحث فقط؛ لا يشرح حركة يد معتمدة.',
           playText: currentSignMode === 'EG' ? p.ar : p.en
         });
       });
 
-      Object.entries(ARABIC_ALPHABET).forEach(([letter, info]) => {
+      Object.entries(ARABIC_ALPHABET).forEach(([letter]) => {
         if (['ا', 'ى', 'ة'].includes(letter)) return;
         items.push({
           titleAr: `حرف ${letter}`,
           titleEn: `Arabic Letter (${letter})`,
           category: 'alphabet_ar',
-          badge: 'أبجدية مصرية 🇪🇬',
+          badge: 'حرف عربي · تجريبي',
           emoji: '✋',
-          desc: info.desc,
+          desc: 'لا يعرض هذا الموقع حركة موثقة للحرف.',
           playText: letter
         });
       });
 
-      Object.entries(ASL_ALPHABET).forEach(([letter, info]) => {
+      Object.entries(ASL_ALPHABET).forEach(([letter]) => {
         items.push({
           titleAr: `حرف ${letter} الإنجليزي`,
           titleEn: `ASL Letter ${letter}`,
           category: 'alphabet_en',
-          badge: 'ASL 🇺🇸',
+          badge: 'حرف لاتيني · تجريبي',
           emoji: '🤟',
-          desc: info.desc,
+          desc: 'لا يعرض هذا الموقع حركة موثقة للحرف.',
           playText: letter
         });
       });
