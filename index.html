@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261211-5">
+  <link rel="stylesheet" href="styles.css?v=20261211-6">
 </head>
 <body>
   <header class="site-header">
@@ -21,6 +21,7 @@
     <nav class="main-nav" id="mainNav" aria-label="القائمة الرئيسية">
       <a href="#home">الرئيسية</a>
       <a href="#buddy">المساعد</a>
+      <a href="#sign-tools">أدوات الإشارة</a>
       <a href="#quiz">التحدّي</a>
     </nav>
     <a class="header-cta" href="#buddy">ابدأ التعلّم <span aria-hidden="true">←</span></a>
@@ -121,6 +122,34 @@
           </div>
           <p class="bot-disclaimer" id="botDisclaimer">وضع تجريبي: إجابات تعليمية محدودة، من غير ترجمة لحركات اليد أو الكلام إلى إشارات.</p>
         </div>
+      </div>
+    </section>
+
+    <section class="sign-tools-section page-width" id="sign-tools">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span> مساحة التعلّم</div>
+          <h2>الترجمة والكاميرا والمايك والقاموس</h2>
+          <p>أدوات البوت الأصلية موجودة هنا، قبل اختبارات وي بوي ووي جيرل.</p>
+        </div>
+      </div>
+      <div class="sign-tools-card">
+        <nav class="sign-tool-shortcuts" aria-label="أدوات البوت">
+          <a href="#sign-tools" data-sign-tool="translator">⌨️ اكتب وترجم</a>
+          <a href="#sign-tools" data-sign-tool="voice">🎙️ المايك</a>
+          <a href="#sign-tools" data-sign-tool="camera">📷 الكاميرا</a>
+          <a href="#sign-tools" data-sign-tool="dictionary">📖 القاموس</a>
+        </nav>
+        <form class="name-sign-form" id="nameSignForm">
+          <label for="signName">عايز تشوف تهجئة اسمك؟ اكتبه هنا</label>
+          <div class="name-sign-controls">
+            <input id="signName" name="signName" maxlength="24" autocomplete="given-name" placeholder="اكتب الاسم الأول" required>
+            <button class="button button-primary" type="submit">اعرض الحروف <span aria-hidden="true">←</span></button>
+          </div>
+          <small>ستظهر حروف الاسم كرسوم يد تجريبية، وليست ترجمة معتمدة للاسم بلغة الإشارة.</small>
+        </form>
+        <iframe class="sign-bot-frame" id="signBotFrame" src="sign-x-assistant.html" title="أدوات SIGN X: الترجمة التجريبية والمايك والكاميرا والقاموس" allow="camera; microphone" referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe>
+        <p class="sign-tool-note">تنبيه تعليمي: قاموس الحركات ورسوم اليد في البوت المرفق تجريبية ولم تُراجع على القاموس المصري الموحد؛ لا تعتمد عليها لترجمة حقيقية أو للتواصل في موقف مهم. المايك يكتب ما يلتقطه المتصفح ثم يعرض محاكاة محلية. تحليل الكاميرا غير متاح على الاستضافة الحالية؛ الفيديو للمعاينة فقط.</p>
       </div>
     </section>
 
