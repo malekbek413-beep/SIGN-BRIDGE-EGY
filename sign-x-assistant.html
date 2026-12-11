@@ -1,0 +1,1733 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIGN X | أدوات تدريب تجريبية</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cairo for Arabic & Inter for English -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            arabic: ['Cairo', 'sans-serif'],
+            english: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              cyan: '#06b6d4',
+              emerald: '#10b981',
+              dark: '#070b14',
+              card: '#0f172a',
+              border: '#1e293b'
+            }
+          },
+          animation: {
+            'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'scan-line': 'scanLine 2.5s linear infinite',
+            'float': 'float 3s ease-in-out infinite'
+          },
+          keyframes: {
+            scanLine: {
+              '0%': { top: '5%' },
+              '50%': { top: '90%' },
+              '100%': { top: '5%' }
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-6px)' }
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: transparent;
+      color: #f8fafc;
+      font-family: 'Cairo', 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #06b6d4;
+    }
+
+    /* Futuristic Glowing Effects */
+    .glow-cyan {
+      box-shadow: 0 0 25px rgba(6, 182, 212, 0.25);
+    }
+    .glow-emerald {
+      box-shadow: 0 0 25px rgba(16, 185, 129, 0.25);
+    }
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(56, 189, 248, 0.16);
+    }
+    .grid-bg {
+      background-image: 
+        linear-gradient(to right, rgba(6, 182, 212, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(6, 182, 212, 0.05) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    /* Hand SVG Smooth Transitions */
+    .finger-segment {
+      transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-origin: bottom center;
+    }
+    .hand-palm {
+      transition: transform 0.3s ease;
+    }
+  </style>
+</head>
+<body class="min-h-screen grid-bg selection:bg-cyan-500 selection:text-slate-950">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-50 glass-panel border-b border-cyan-500/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <!-- Logo -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-cyan-400 to-emerald-500 flex items-center justify-center shadow-lg shadow-cyan-500/30 relative overflow-hidden">
+          <i class="fa-solid fa-hands-asl-interpreting text-slate-950 text-xl sm:text-2xl"></i>
+          <span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-white animate-ping"></span>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-xl sm:text-2xl font-black tracking-wider bg-gradient-to-r from-cyan-400 via-teal-300 to-emerald-400 bg-clip-text text-transparent font-english">
+              SIGN X
+            </h1>
+            <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+              نسخة تجريبية
+            </span>
+          </div>
+          <p id="headerSubtitle" class="text-xs text-slate-400 hidden sm:block">
+            أدوات تدريب تجريبية للإشارة
+          </p>
+        </div>
+      </div>
+
+      <!-- Controls: Sign System & UI Language Toggle -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Sign Language Dialect Selector -->
+        <div class="flex items-center bg-slate-900/90 p-1 rounded-xl border border-slate-700/80">
+          <button onclick="setSignMode('EG')" id="btnSignEG" class="px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-gradient-to-r from-cyan-500 to-emerald-500 text-slate-950 shadow">
+            🇪🇬 مصرية · تجريبي
+          </button>
+          <button onclick="setSignMode('ASL')" id="btnSignASL" class="px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-300 hover:text-white">
+            🇺🇸 ASL · تجريبي
+          </button>
+        </div>
+
+        <!-- UI Language Switch -->
+        <button onclick="toggleUILang()" id="btnToggleLang" class="px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-xs sm:text-sm font-bold text-cyan-300 transition flex items-center gap-1.5">
+          <i class="fa-solid fa-globe"></i>
+          <span id="uiLangLabel">EN</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Navigation Tabs -->
+  <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5">
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 bg-slate-900/80 p-2 rounded-2xl border border-slate-800">
+      <button onclick="switchTab('translator')" id="tab-translator" class="tab-btn active-tab flex items-center justify-center gap-2 py-3 px-3 rounded-xl font-bold text-xs sm:text-sm transition-all bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">
+        <i class="fa-solid fa-keyboard text-base"></i>
+        <span data-i18n="tabTranslate">اكتب وشاهد المحاكاة</span>
+      </button>
+
+      <button onclick="switchTab('voice')" id="tab-voice" class="tab-btn flex items-center justify-center gap-2 py-3 px-3 rounded-xl font-bold text-xs sm:text-sm transition-all text-slate-400 hover:text-white hover:bg-slate-800/60 border border-transparent">
+        <i class="fa-solid fa-microphone-lines text-base text-emerald-400"></i>
+        <span data-i18n="tabVoice">سجّل صوتك علطول</span>
+      </button>
+
+      <button onclick="switchTab('camera')" id="tab-camera" class="tab-btn flex items-center justify-center gap-2 py-3 px-3 rounded-xl font-bold text-xs sm:text-sm transition-all text-slate-400 hover:text-white hover:bg-slate-800/60 border border-transparent">
+        <i class="fa-solid fa-camera-retro text-base text-purple-400"></i>
+          <span data-i18n="tabCamera">معاينة بالكاميرا</span>
+      </button>
+
+      <button onclick="switchTab('dictionary')" id="tab-dictionary" class="tab-btn flex items-center justify-center gap-2 py-3 px-3 rounded-xl font-bold text-xs sm:text-sm transition-all text-slate-400 hover:text-white hover:bg-slate-800/60 border border-transparent">
+        <i class="fa-solid fa-book-open text-base text-amber-400"></i>
+          <span data-i18n="tabDict">قاموس تجريبي</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-20">
+
+    <!-- ========================================================= -->
+    <!-- SECTION 1 & 2: TEXT & VOICE TO SIGN TRANSLATOR WORKSPACE -->
+    <!-- ========================================================= -->
+    <div id="view-translator" class="space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Left/Right Input & Voice Panel (7 cols) -->
+        <div class="lg:col-span-7 space-y-5">
+          <!-- Input Card -->
+          <div class="glass-panel rounded-3xl p-5 sm:p-6 glow-cyan">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div class="flex items-center gap-2.5">
+                <span class="w-3 h-3 rounded-full bg-cyan-400 animate-pulse"></span>
+                <h2 class="text-lg sm:text-xl font-extrabold text-white" data-i18n="inputTitle">
+                  اكتب كلمة لعرض محاكاة لحركة اليد
+                </h2>
+              </div>
+              <span id="activeSystemBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                رسوم تدريبية · ليست مرجعاً معتمداً
+              </span>
+            </div>
+            <p class="text-xs leading-6 text-amber-200/90 mb-4">هذا عرض محلي تجريبي: الكلمات والحروف تُعرض برسوم يد مولّدة، وليست ترجمة مؤكدة من القاموس المصري الموحد.</p>
+
+            <!-- Textarea -->
+            <div class="relative">
+              <textarea
+                id="signInputText"
+                rows="3"
+                placeholder="اكتب هنا بالعربي أو الإنجليزي... مثلاً: السلام عليكم، عامل ايه، شكرا، بحبك، Hello..."
+                class="w-full rounded-2xl bg-slate-950/90 border border-slate-700/90 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-500/20 text-white placeholder-slate-500 p-4 text-base sm:text-lg font-semibold transition outline-none resize-none"
+              ></textarea>
+              <button
+                onclick="clearInput()"
+                title="مسح النص"
+                class="absolute bottom-3 left-3 rtl:left-3 ltr:right-3 w-8 h-8 rounded-lg bg-slate-800 hover:bg-rose-500/20 hover:text-rose-400 text-slate-400 flex items-center justify-center transition"
+              >
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+
+            <!-- Action Buttons Row -->
+            <div class="flex flex-wrap items-center gap-3 mt-4">
+              <button
+                onclick="translateInputText()"
+                class="flex-1 sm:flex-none px-6 py-3 rounded-2xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 font-extrabold text-sm sm:text-base shadow-lg shadow-cyan-500/25 transition transform active:scale-95 flex items-center justify-center gap-2"
+              >
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <span data-i18n="btnTranslate">اعرض المحاكاة</span>
+              </button>
+
+              <!-- Quick Mic Trigger inside Translator -->
+              <button
+                onclick="toggleQuickVoice()"
+                id="quickMicBtn"
+                class="px-5 py-3 rounded-2xl bg-slate-800 hover:bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-bold text-sm transition flex items-center justify-center gap-2"
+              >
+                <i class="fa-solid fa-microphone"></i>
+                <span id="quickMicText" data-i18n="btnSpeak">إملاء صوتي</span>
+              </button>
+            </div>
+
+            <!-- Quick Try Phrases -->
+            <div class="mt-5 pt-4 border-t border-slate-800/80">
+              <p class="text-xs font-bold text-slate-400 mb-2.5" data-i18n="quickTryLabel">
+                جرب جمل جاهزة بضغطة واحدة:
+              </p>
+              <div id="quickPhrasesContainer" class="flex flex-wrap gap-2">
+                <!-- Populated dynamically by JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Tokenized Word-by-Word Breakdown Card -->
+          <div class="glass-panel rounded-3xl p-5 sm:p-6">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm sm:text-base font-bold text-slate-200 flex items-center gap-2">
+                <i class="fa-solid fa-layer-group text-cyan-400"></i>
+                <span data-i18n="sequenceTitle">خطوات العرض (كلمة بكلمة وحرف بحرف)</span>
+              </h3>
+              <span id="stepCounterBadge" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-800 text-cyan-300">
+                0 / 0
+              </span>
+            </div>
+
+            <div id="tokensSequenceBox" class="flex flex-wrap gap-2 min-h-[68px] p-3 rounded-2xl bg-slate-950/70 border border-slate-800 items-center">
+              <p class="text-slate-500 text-sm w-full text-center" data-i18n="emptySequence">
+                اكتب اسماً أو كلمة قصيرة لعرض رسوم يد تجريبية هنا...
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right/Left 3D-Style Interactive SVG Hand Sign Player (5 cols) -->
+        <div class="lg:col-span-5">
+          <div class="glass-panel rounded-3xl p-5 sm:p-6 glow-emerald h-full flex flex-col justify-between relative overflow-hidden">
+            <!-- Top Status Bar -->
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-xs font-bold flex items-center gap-1.5">
+                <i class="fa-solid fa-robot"></i>
+                <span>SIGN X Avatar</span>
+              </span>
+              <span id="currentSignTypeBadge" class="px-3 py-1 rounded-full bg-slate-800 text-amber-300 text-xs font-bold">
+                جاهز للعرض
+              </span>
+            </div>
+
+            <!-- Interactive Animated Hand Visualizer Stage -->
+            <div class="relative my-2 rounded-2xl bg-gradient-to-b from-slate-900 via-slate-950 to-slate-900 border border-cyan-500/20 p-4 flex flex-col items-center justify-center min-h-[290px]">
+              <!-- HUD Decorative Rings -->
+              <div class="absolute w-52 h-52 rounded-full border border-cyan-500/10 pointer-events-none"></div>
+              <div class="absolute w-64 h-64 rounded-full border border-dashed border-emerald-500/10 pointer-events-none"></div>
+
+              <!-- Current Character / Word Display -->
+              <div class="text-center mb-2 z-10">
+                <div id="activeCharDisplay" class="text-3xl sm:text-4xl font-black bg-gradient-to-r from-cyan-300 to-emerald-300 bg-clip-text text-transparent">
+                  👋 أهلاً بيك
+                </div>
+                <div id="activeSubLabel" class="text-xs font-bold text-slate-400 mt-1">
+                  اختر كلمة أو اكتب نصاً لبدء المحاكاة
+                </div>
+              </div>
+
+              <!-- Dynamic SVG Articulated Hand Model -->
+              <svg id="signHandSvg" viewBox="0 0 260 270" class="w-52 h-52 sm:w-56 sm:h-56 drop-shadow-[0_0_18px_rgba(6,182,212,0.35)] z-10">
+                <defs>
+                  <linearGradient id="handGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#38bdf8" />
+                    <stop offset="55%" stop-color="#2dd4bf" />
+                    <stop offset="100%" stop-color="#10b981" />
+                  </linearGradient>
+                  <linearGradient id="palmGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#0f172a" />
+                    <stop offset="100%" stop-color="#1e293b" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Motion Arrow Indicator (Dynamic for words/gestures) -->
+                <g id="motionIndicator" opacity="0">
+                  <path id="motionArrowPath" d="M 40 70 Q 130 25 220 70" fill="none" stroke="#fbbf24" stroke-width="3" stroke-dasharray="6,4" stroke-linecap="round" />
+                  <circle cx="220" cy="70" r="5" fill="#fbbf24" />
+                </g>
+
+                <!-- Wrist & Forearm -->
+                <rect x="96" y="205" width="68" height="55" rx="18" fill="url(#palmGrad)" stroke="url(#handGrad)" stroke-width="3" />
+                <line x1="115" y1="220" x2="115" y2="248" stroke="#06b6d4" stroke-width="2" opacity="0.5" />
+                <line x1="145" y1="220" x2="145" y2="248" stroke="#10b981" stroke-width="2" opacity="0.5" />
+
+                <!-- Hand Group -->
+                <g id="handAssembly" class="hand-palm">
+                  <!-- Pinky Finger (x=72) -->
+                  <g id="finger-pinky" class="finger-segment" style="transform-origin: 76px 145px;">
+                    <rect x="65" y="82" width="20" height="68" rx="10" fill="url(#palmGrad)" stroke="url(#handGrad)" stroke-width="3" />
+                    <line x1="69" y1="106" x2="81" y2="106" stroke="#38bdf8" stroke-width="2" opacity="0.6" />
+                    <line x1="69" y1="126" x2="81" y2="126" stroke="#38bdf8" stroke-width="2" opacity="0.6" />
+                  </g>
+
+                  <!-- Ring Finger (x=96) -->
+                  <g id="finger-ring" class="finger-segment" style="transform-origin: 100px 140px;">
+                    <rect x="89" y="62" width="22" height="82" rx="11" fill="url(#palmGrad)" stroke="url(#handGrad)" stroke-width="3" />
+                    <line x1="94" y1="90" x2="106" y2="90" stroke="#38bdf8" stroke-width="2" opacity="0.6" />
+                    <line x1="94" y1="115" x2="106" y2="115" stroke="#38bdf8" stroke-width="2" opacity="0.6" />
+                  </g>
+
+                  <!-- Middle Finger (x=122) -->
+                  <g id="finger-middle" class="finger-segment" style="transform-origin: 126px 138px;">
+                    <rect x="115" y="50" width="23" height="92" rx="11.5" fill="url(#palmGrad)" stroke="url(#handGrad)" stroke-width="3" />
+                    <line x1="120" y1="82" x2="133" y2="82" stroke="#38bdf8" stroke-width="2" opacity="0.6" />
+                    <line x1="120" y1="110" x2="133" y2="110" stroke="#38bdf8" stroke-width="2" opacity="0.6" />
+                  </g>
+
+                  <!-- Index Finger (x=149) -->
+                  <g id="finger-index" class="finger-segment" style="transform-origin: 152px 142px;">
+                    <rect x="142" y="60" width="22" height="84" rx="11" fill="url(#palmGrad)" stroke="url(#handGrad)" stroke-width="3" />
+                    <line x1="147" y1="88" x2="159" y2="88" stroke="#38bdf8" stroke-width="2" opacity="0.6" />
+                    <line x1="147" y1="114" x2="159" y2="114" stroke="#38bdf8" stroke-width="2" opacity="0.6" />
+                  </g>
+
+                  <!-- Palm Base -->
+                  <rect x="64" y="132" width="104" height="82" rx="28" fill="url(#palmGrad)" stroke="url(#handGrad)" stroke-width="3.5" />
+                  <!-- Cyber Palm Core -->
+                  <circle cx="116" cy="172" r="14" fill="none" stroke="#06b6d4" stroke-width="2" opacity="0.6" />
+                  <circle cx="116" cy="172" r="5" fill="#10b981" />
+
+                  <!-- Thumb (Right side) -->
+                  <g id="finger-thumb" class="finger-segment" style="transform-origin: 168px 180px;">
+                    <rect x="164" y="128" width="22" height="58" rx="11" transform="rotate(28 168 180)" fill="url(#palmGrad)" stroke="url(#handGrad)" stroke-width="3" />
+                  </g>
+                </g>
+              </svg>
+
+              <!-- Step-by-Step Movement Instruction Box -->
+              <div id="gestureDescriptionBox" class="mt-2 w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-center z-10">
+                <p id="gestureInstructionText" class="text-xs sm:text-sm text-cyan-200 font-semibold leading-relaxed">
+                  ارفع يدك المفتوحة وحركها يميناً ويساراً للتحية.
+                </p>
+              </div>
+            </div>
+
+            <!-- Playback Controls -->
+            <div class="mt-3 space-y-3">
+              <div class="flex items-center justify-center gap-2">
+                <button onclick="prevSignStep()" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center transition">
+                  <i class="fa-solid fa-backward-step"></i>
+                </button>
+                <button onclick="togglePlayPause()" id="btnPlayPause" class="px-6 h-10 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-sm flex items-center gap-2 transition shadow-md shadow-cyan-500/20">
+                  <i id="playPauseIcon" class="fa-solid fa-play"></i>
+                  <span id="playPauseLabel">تشغيل</span>
+                </button>
+                <button onclick="nextSignStep()" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center transition">
+                  <i class="fa-solid fa-forward-step"></i>
+                </button>
+              </div>
+
+              <!-- Speed Control -->
+              <div class="flex items-center justify-between bg-slate-900/90 px-3.5 py-2 rounded-xl border border-slate-800 text-xs">
+                <span class="text-slate-400 font-bold" data-i18n="speedLabel">سرعة العرض:</span>
+                <div class="flex gap-1.5">
+                  <button onclick="setPlaybackSpeed(1300, this)" class="speed-btn px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 font-bold">0.75x</button>
+                  <button onclick="setPlaybackSpeed(900, this)" class="speed-btn px-2.5 py-1 rounded-lg bg-cyan-500 text-slate-950 font-bold">1x</button>
+                  <button onclick="setPlaybackSpeed(550, this)" class="speed-btn px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 font-bold">1.5x</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 3: INSTANT VOICE-TO-SIGN RECORDER TAB             -->
+    <!-- ========================================================= -->
+    <div id="view-voice" class="hidden space-y-6">
+      <div class="glass-panel rounded-3xl p-6 sm:p-10 text-center max-w-3xl mx-auto glow-emerald relative overflow-hidden">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs sm:text-sm font-bold mb-4">
+          <i class="fa-solid fa-bolt"></i>
+          <span data-i18n="voiceBadge">إدخال صوتي تجريبي</span>
+        </div>
+
+        <h2 class="text-2xl sm:text-3xl font-black text-white mb-2" data-i18n="voiceTitle">
+          اتكلم لتحويل كلامك إلى نص ومحاكاة محلية
+        </h2>
+        <p class="text-slate-400 text-sm sm:text-base max-w-xl mx-auto mb-6" data-i18n="voiceSubtitle">
+          يختلف دعم الميكروفون حسب المتصفح. قد يستخدم المتصفح خدمة خارجية للتعرّف على الكلام؛ الناتج نص تجريبي فقط.
+        </p>
+
+        <!-- Voice Recognition Language Choice -->
+        <div class="inline-flex bg-slate-900 p-1.5 rounded-2xl border border-slate-700 mb-8">
+          <button onclick="setVoiceLang('ar-EG')" id="btnVoiceAR" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-500 text-slate-950 transition">
+            🇪🇬 مصري / عربي (ar-EG)
+          </button>
+          <button onclick="setVoiceLang('en-US')" id="btnVoiceEN" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition">
+            🇺🇸 English (en-US)
+          </button>
+        </div>
+
+        <!-- Big Pulsing Mic Button -->
+        <div class="flex flex-col items-center justify-center my-4">
+          <button
+            onclick="toggleDedicatedVoiceRecorder()"
+            id="bigMicBtn"
+            class="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-gradient-to-br from-emerald-400 to-cyan-500 text-slate-950 flex items-center justify-center text-4xl sm:text-5xl shadow-[0_0_40px_rgba(16,185,129,0.45)] hover:scale-105 transition-all active:scale-95 relative"
+          >
+            <i id="bigMicIcon" class="fa-solid fa-microphone"></i>
+          </button>
+          <p id="voiceStatusText" class="mt-4 text-sm sm:text-base font-bold text-cyan-300">
+            اضغط على الميكروفون لبدء التسجيل الفوري
+          </p>
+        </div>
+
+        <!-- Live Waveform Visualizer Bars -->
+        <div id="waveformContainer" class="flex items-center justify-center gap-1.5 h-12 my-4 opacity-40 transition-opacity">
+          <span class="wave-bar w-1.5 h-3 bg-emerald-400 rounded-full"></span>
+          <span class="wave-bar w-1.5 h-6 bg-cyan-400 rounded-full"></span>
+          <span class="wave-bar w-1.5 h-10 bg-emerald-400 rounded-full"></span>
+          <span class="wave-bar w-1.5 h-5 bg-cyan-400 rounded-full"></span>
+          <span class="wave-bar w-1.5 h-9 bg-emerald-400 rounded-full"></span>
+          <span class="wave-bar w-1.5 h-12 bg-cyan-400 rounded-full"></span>
+          <span class="wave-bar w-1.5 h-7 bg-emerald-400 rounded-full"></span>
+          <span class="wave-bar w-1.5 h-4 bg-cyan-400 rounded-full"></span>
+          <span class="wave-bar w-1.5 h-8 bg-emerald-400 rounded-full"></span>
+          <span class="wave-bar w-1.5 h-3 bg-cyan-400 rounded-full"></span>
+        </div>
+
+        <!-- Live Transcript Box -->
+        <div class="mt-6 bg-slate-950/90 border border-slate-800 rounded-2xl p-5 text-right rtl:text-right ltr:text-left">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-slate-400">النص الملتقط من صوتك:</span>
+            <span id="autoRedirectIndicator" class="text-xs font-bold text-emerald-400 hidden">
+              <i class="fa-solid fa-check-circle"></i> جاري التحويل للإشارة...
+            </span>
+          </div>
+          <p id="liveVoiceTranscript" class="text-lg sm:text-xl font-bold text-white min-h-[36px]">
+            ...
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 4: LIVE CAMERA AI SIGN RECOGNITION (تعارف بالكاميرا) -->
+    <!-- ========================================================= -->
+    <div id="view-camera" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Camera Feed & AI HUD (7 cols) -->
+        <div class="lg:col-span-7 glass-panel rounded-3xl p-5 sm:p-6 glow-cyan">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="flex items-center gap-2.5">
+              <span id="camLiveDot" class="w-3 h-3 rounded-full bg-slate-600"></span>
+              <h2 class="text-lg sm:text-xl font-extrabold text-white" data-i18n="camTitle">
+                معاينة الكاميرا فقط
+              </h2>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-purple-500/15 border border-purple-500/30 text-purple-300 text-xs font-bold">
+              معاينة محلية · بلا تحليل
+            </span>
+          </div>
+
+          <!-- Video Viewport -->
+          <div class="relative w-full aspect-video rounded-2xl bg-slate-950 border-2 border-slate-800 overflow-hidden flex items-center justify-center">
+            <video id="webcamVideo" autoplay playsinline muted class="w-full h-full object-cover transform -scale-x-100 hidden"></video>
+            <canvas id="handOverlayCanvas" class="absolute inset-0 w-full h-full pointer-events-none transform -scale-x-100"></canvas>
+
+            <!-- Futuristic Scanning Frame Overlay -->
+            <div id="camHudOverlay" class="hidden absolute inset-0 pointer-events-none">
+              <div class="absolute top-4 left-4 w-8 h-8 border-t-4 border-l-4 border-cyan-400 rounded-tl-lg"></div>
+              <div class="absolute top-4 right-4 w-8 h-8 border-t-4 border-r-4 border-cyan-400 rounded-tr-lg"></div>
+              <div class="absolute bottom-4 left-4 w-8 h-8 border-b-4 border-l-4 border-emerald-400 rounded-bl-lg"></div>
+              <div class="absolute bottom-4 right-4 w-8 h-8 border-b-4 border-r-4 border-emerald-400 rounded-br-lg"></div>
+              <div id="scanBeam" class="hidden absolute left-4 right-4 h-0.5 bg-gradient-to-r from-transparent via-cyan-400 to-transparent shadow-[0_0_12px_#06b6d4] animate-scan-line"></div>
+            </div>
+
+            <!-- Camera Placeholder State -->
+            <div id="camPlaceholder" class="text-center p-6">
+              <div class="w-16 h-16 rounded-2xl bg-slate-900 border border-slate-700 flex items-center justify-center mx-auto mb-3 text-cyan-400 text-2xl">
+                <i class="fa-solid fa-video"></i>
+              </div>
+              <p class="text-slate-300 font-bold text-sm sm:text-base mb-1">الكاميرا مغلقة حالياً</p>
+              <p class="text-slate-500 text-xs max-w-xs mx-auto">
+                افتح الكاميرا لمعاينة الفيديو فقط. لا يوجد نموذج تعرّف على الإشارات مفعّل في هذه النسخة.
+              </p>
+            </div>
+          </div>
+
+          <!-- Camera Action Buttons -->
+          <div class="flex flex-wrap items-center gap-3 mt-4">
+            <button
+              onclick="toggleCamera()"
+              id="btnToggleCam"
+              class="px-5 py-3 rounded-2xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 font-extrabold text-sm flex items-center gap-2 transition shadow-lg shadow-cyan-500/20"
+            >
+              <i class="fa-solid fa-camera"></i>
+              <span id="btnToggleCamLabel">تشغيل الكاميرا</span>
+            </button>
+
+            <button
+              onclick="captureAndAnalyzeSign()"
+              id="btnAnalyzeSign"
+              disabled
+              class="px-5 py-3 rounded-2xl bg-purple-600 hover:bg-purple-500 disabled:opacity-40 disabled:cursor-not-allowed text-white font-extrabold text-sm flex items-center gap-2 transition"
+            >
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <span>تحليل الكاميرا غير متاح</span>
+            </button>
+
+            <span class="text-xs text-slate-400">الفيديو لا يغادر جهازك في هذه النسخة.</span>
+          </div>
+
+        </div>
+
+        <!-- Recognition Results Panel (5 cols) -->
+        <div class="lg:col-span-5 glass-panel rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-lg font-extrabold text-white flex items-center gap-2">
+                <i class="fa-solid fa-language text-emerald-400"></i>
+                <span>المعاينة لا تتضمن ترجمة</span>
+              </h3>
+              <button onclick="speakDetectedResult()" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 text-xs font-bold flex items-center gap-1.5 transition">
+                <i class="fa-solid fa-volume-high"></i>
+                <span>نطق صوتي</span>
+              </button>
+            </div>
+
+            <!-- Main Recognized Output Card -->
+            <div id="camResultCard" class="rounded-2xl bg-slate-950/90 border border-cyan-500/25 p-5 mb-4 min-h-[170px] flex flex-col justify-center">
+              <div id="camLoader" class="hidden text-center py-4">
+                <i class="fa-solid fa-circle-notch fa-spin text-3xl text-cyan-400 mb-2"></i>
+                <p class="text-xs font-bold text-cyan-300">جارٍ التحميل...</p>
+              </div>
+
+              <div id="camResultContent">
+                <span class="text-xs font-bold text-slate-500 block mb-1">النتيجة:</span>
+                <div id="detectedArabicText" class="text-2xl sm:text-3xl font-black text-emerald-400 mb-1">
+                  تحليل الكاميرا غير متاح
+                </div>
+                <div id="detectedEnglishText" class="text-base font-bold text-cyan-300 font-english mb-3">
+                  Camera analysis unavailable
+                </div>
+                <p id="detectedDetailsText" class="text-xs text-slate-400 bg-slate-900/90 p-3 rounded-xl border border-slate-800">
+                  لا تُلتقط صورة ولا تُرسل إلى خادم. الكاميرا معاينة محلية فقط.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Camera Translations Log -->
+          <div>
+            <h4 class="text-xs font-bold text-slate-400 mb-2">سجل المعاينة:</h4>
+            <div id="camHistoryList" class="space-y-2 max-h-44 overflow-y-auto pr-1">
+              <div class="text-xs text-slate-600 text-center py-3 bg-slate-950/50 rounded-xl">
+                تحليل الكاميرا غير مفعّل
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 5: DUAL SIGN LANGUAGE DICTIONARY (القاموس الشامل)   -->
+    <!-- ========================================================= -->
+    <div id="view-dictionary" class="hidden space-y-6">
+      <div class="glass-panel rounded-3xl p-5 sm:p-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-black text-white flex items-center gap-2.5">
+              <i class="fa-solid fa-book-atlas text-amber-400"></i>
+              <span data-i18n="dictTitle">قاموس تجريبي للحروف والكلمات</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">
+              اضغط على كلمة أو حرف لعرض رسم يد تجريبي؛ المحتوى غير مراجع من مختص.
+            </p>
+          </div>
+
+          <!-- Search Input -->
+          <div class="relative w-full md:w-80">
+            <input
+              type="text"
+              id="dictSearchInput"
+              oninput="renderDictionary()"
+              placeholder="ابحث عن كلمة أو حرف..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-cyan-400 text-sm text-white outline-none"
+            />
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-500"></i>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex flex-wrap gap-2 mb-6">
+          <button onclick="setDictCategory('all', this)" class="dict-cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-cyan-500 text-slate-950 transition">
+            الكل
+          </button>
+          <button onclick="setDictCategory('greetings', this)" class="dict-cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+            👋 التحيات والتعارف
+          </button>
+          <button onclick="setDictCategory('daily', this)" class="dict-cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+            🇪🇬 كلمات مصرية يومية
+          </button>
+          <button onclick="setDictCategory('emergency', this)" class="dict-cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+            🚨 طوارئ ومساعدة
+          </button>
+          <button onclick="setDictCategory('alphabet_ar', this)" class="dict-cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+            أ - ي الأبجدية العربية
+          </button>
+          <button onclick="setDictCategory('alphabet_en', this)" class="dict-cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+            A - Z الأبجدية الإنجليزية
+          </button>
+        </div>
+
+        <!-- Dictionary Cards Grid -->
+        <div id="dictionaryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Toast Notification Box (Replaces alert()) -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300">
+    <div class="glass-panel border border-cyan-500/40 rounded-2xl px-4 py-3 shadow-2xl flex items-center gap-3">
+      <i id="toastIcon" class="fa-solid fa-circle-info text-cyan-400 text-lg"></i>
+      <span id="toastMessage" class="text-xs sm:text-sm font-bold text-white"></span>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. STATE & CONFIGURATION
+    // =========================================================================
+    let currentSignMode = 'EG'; // 'EG' (Egyptian/Arabic) or 'ASL' (English)
+    let currentUILang = 'ar';   // 'ar' or 'en'
+    let currentTab = 'translator';
+    let dictCategory = 'all';
+
+    function notifyParentSize() {
+      const height = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+      window.parent.postMessage({ type: 'signbot:resize', height }, window.location.origin);
+    }
+
+    window.addEventListener('message', (event) => {
+      if (event.source !== window.parent || event.origin !== window.location.origin || !event.data) return;
+      if (event.data.type === 'signbot:tab' && ['translator', 'voice', 'camera', 'dictionary'].includes(event.data.tab)) {
+        switchTab(event.data.tab);
+      }
+      if (event.data.type === 'signbot:name' && typeof event.data.text === 'string') {
+        const name = event.data.text.replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, 24);
+        if (!name) return;
+        switchTab('translator');
+        document.getElementById('signInputText').value = name;
+        translateInputText();
+      }
+    });
+
+    // Animation & Sequence State
+    let signSequence = [];
+    let currentStepIndex = 0;
+    let isPlaying = false;
+    let playbackTimer = null;
+    let playbackSpeedMs = 900;
+
+    // Voice Recognition State
+    let recognition = null;
+    let isRecording = false;
+    let voiceLang = 'ar-EG';
+    let waveInterval = null;
+
+    // Camera & Vision State
+    let cameraStream = null;
+    let isCameraActive = false;
+    let lastDetectedSpeechText = "";
+
+    // =========================================================================
+    // 2. SIGN LANGUAGE KNOWLEDGE BASE (EGYPTIAN ARABIC & ASL)
+    // Finger Pose Format: [thumb, index, middle, ring, pinky]
+    // Values: 0 = extended straight, 1 = half bent, 2 = fully closed/folded
+    // extra: { rotZ, spread, motion, descAr, descEn }
+    // =========================================================================
+    const COMMON_PHRASES_DB = [
+      {
+        id: 'hello',
+        ar: 'السلام عليكم',
+        egVariants: ['السلام عليكم', 'اهلا', 'أهلا', 'مرحبا', 'ازيك', 'إزيك', 'هاي'],
+        en: 'Hello',
+        enVariants: ['hello', 'hi', 'hey', 'greetings', 'welcome'],
+        category: 'greetings',
+        emoji: '👋',
+        pose: [0, 0, 0, 0, 0],
+        rotZ: 12,
+        motion: 'wave',
+        descAr: 'ارفع يدك المفتوحة عند مستوى الكتف وحركها يميناً ويساراً بلطف.',
+        descEn: 'Raise an open hand near shoulder height and wave gently side to side.'
+      },
+      {
+        id: 'how_are_you',
+        ar: 'عامل ايه',
+        egVariants: ['عامل ايه', 'اخبارك', 'أخبارك', 'كيف حالك', 'عامل إيه'],
+        en: 'How are you',
+        enVariants: ['how are you', 'how r u', 'whats up'],
+        category: 'greetings',
+        emoji: '🤝',
+        pose: [0, 1, 1, 1, 1],
+        rotZ: -10,
+        motion: 'forward',
+        descAr: 'ضم أطراف الأصابع للأمام مع تحريك اليد حركة دائرية خفيفة ثم الإشارة للشخص.',
+        descEn: 'Curve fingers forward near chest, roll hands outward, then point forward.'
+      },
+      {
+        id: 'thank_you',
+        ar: 'شكرا',
+        egVariants: ['شكرا', 'شكراً', 'متشكر', 'تسلم', 'ممنون'],
+        en: 'Thank you',
+        enVariants: ['thank you', 'thanks', 'thx'],
+        category: 'greetings',
+        emoji: '🙏',
+        pose: [0, 0, 0, 0, 0],
+        rotZ: -15,
+        motion: 'forward',
+        descAr: 'ضع أطراف أصابع يدك المبسوطة أسفل الذقن وحركها للأمام باتجاه الشخص.',
+        descEn: 'Touch your chin with flat fingertips and move your hand forward toward the person.'
+      },
+      {
+        id: 'i_love_you',
+        ar: 'بحبك',
+        egVariants: ['بحبك', 'أحبك', 'احبك', 'حبيبي'],
+        en: 'I love you',
+        enVariants: ['i love you', 'love you', 'ily', 'love'],
+        category: 'greetings',
+        emoji: '🤟',
+        pose: [0, 0, 2, 2, 0],
+        rotZ: 0,
+        motion: 'pulse',
+        descAr: 'ارفع الإبهام والسبابة والخنصر مع طي الوسطى والبنصر (إشارة الحب العالمية).',
+        descEn: 'Extend thumb, index, and pinky fingers while folding middle and ring fingers.'
+      },
+      {
+        id: 'good',
+        ar: 'تمام / كويس',
+        egVariants: ['تمام', 'كويس', 'ممتاز', 'جميل', 'صح', 'موافق', 'ماشي'],
+        en: 'Good / Okay',
+        enVariants: ['good', 'great', 'okay', 'ok', 'fine', 'yes'],
+        category: 'daily',
+        emoji: '👍',
+        pose: [0, 2, 2, 2, 2],
+        rotZ: -8,
+        motion: 'pulse',
+        descAr: 'اقبض أصابعك الأربعة وارفع الإبهام بوضوح للأعلى.',
+        descEn: 'Close four fingers into a fist and point the thumb straight upward.'
+      },
+      {
+        id: 'please',
+        ar: 'لو سمحت',
+        egVariants: ['لو سمحت', 'من فضلك', 'بعد اذنك', 'ارجوك', 'أرجوك'],
+        en: 'Please',
+        enVariants: ['please', 'pls', 'excuse me'],
+        category: 'daily',
+        emoji: '🤲',
+        pose: [0, 0, 0, 0, 0],
+        rotZ: 0,
+        motion: 'circle',
+        descAr: 'ضع كف يدك المفتوح على منتصف الصدر وحركه في حركة دائرية هادئة.',
+        descEn: 'Place flat open palm on center of chest and rub in a gentle circular motion.'
+      },
+      {
+        id: 'water',
+        ar: 'مية / عايز اشرب',
+        egVariants: ['مية', 'ماء', 'مياه', 'عطشان', 'اشرب', 'أشرب'],
+        en: 'Water',
+        enVariants: ['water', 'drink', 'thirsty'],
+        category: 'daily',
+        emoji: '💧',
+        pose: [2, 0, 0, 0, 2],
+        rotZ: 5,
+        motion: 'tap',
+        descAr: 'ارفع ثلاثة أصابع (السبابة والوسطى والبنصر) وقربها من الفم مرتين.',
+        descEn: 'Form a W shape with three fingers and tap near the chin/mouth twice.'
+      },
+      {
+        id: 'eat',
+        ar: 'اكل / جعان',
+        egVariants: ['اكل', 'أكل', 'طعام', 'جعان', 'ناكل'],
+        en: 'Eat / Food',
+        enVariants: ['eat', 'food', 'hungry'],
+        category: 'daily',
+        emoji: '🍽️',
+        pose: [1, 1, 1, 1, 1],
+        rotZ: -12,
+        motion: 'tap',
+        descAr: 'اجمع أطراف أصابعك الخمسة معاً وقربها إلى الفم مرتين.',
+        descEn: 'Bring all five fingertips together and tap toward your mouth twice.'
+      },
+      {
+        id: 'my_name',
+        ar: 'اسمي',
+        egVariants: ['اسمي', 'إسمي', 'اسمك', 'تعارف'],
+        en: 'My name',
+        enVariants: ['my name', 'name', 'introduce'],
+        category: 'greetings',
+        emoji: '🪪',
+        pose: [2, 0, 0, 2, 2],
+        rotZ: 18,
+        motion: 'tap',
+        descAr: 'مد السبابة والوسطى معاً وحركهما مرتين أمام الصدر ثم أشر لنفسك.',
+        descEn: 'Extend index and middle fingers together, tap twice, then point to chest.'
+      },
+      {
+        id: 'help',
+        ar: 'مساعدة / الحقوني',
+        egVariants: ['مساعدة', 'ساعدني', 'الحقوني', 'نجدة', 'طوارئ'],
+        en: 'Help',
+        enVariants: ['help', 'emergency', 'assist'],
+        category: 'emergency',
+        emoji: '🆘',
+        pose: [0, 2, 2, 2, 2],
+        rotZ: 0,
+        motion: 'up',
+        descAr: 'ضع قبضة اليد مع رفع الإبهام فوق كف اليد الأخرى وارفعهما معاً للأعلى.',
+        descEn: 'Place a thumbs-up fist on top of your open palm and lift both upward.'
+      },
+      {
+        id: 'hospital',
+        ar: 'مستشفى / دكتور',
+        egVariants: ['مستشفى', 'دكتور', 'طبيب', 'تعبان', 'مريض'],
+        en: 'Hospital / Doctor',
+        enVariants: ['hospital', 'doctor', 'sick', 'pain'],
+        category: 'emergency',
+        emoji: '🏥',
+        pose: [2, 0, 0, 2, 2],
+        rotZ: 0,
+        motion: 'cross',
+        descAr: 'ارسم علامة الزائد (+) بالسبابة والوسطى على أعلى الذراع أو الكتف.',
+        descEn: 'Draw a cross (+) sign using index and middle fingers on the upper arm.'
+      },
+      {
+        id: 'sorry',
+        ar: 'آسف / معلش',
+        egVariants: ['آسف', 'اسف', 'معلش', 'سامحني'],
+        en: 'Sorry',
+        enVariants: ['sorry', 'apologize', 'my bad'],
+        category: 'daily',
+        emoji: '😔',
+        pose: [0, 2, 2, 2, 2],
+        rotZ: 0,
+        motion: 'circle',
+        descAr: 'اقبض يدك وحركها بشكل دائري على صدرك مع تعبير وجه معتذر.',
+        descEn: 'Make a fist and rub it in a circular motion over your chest.'
+      }
+    ];
+
+    // Arabic Alphabet Finger Poses (أ - ي) - Egyptian / Unified Arabic Sign Alphabet
+    const ARABIC_ALPHABET = {
+      'أ': { pose: [0, 2, 2, 2, 2], rotZ: 0, desc: 'قبضة مغلقة مع رفع الإبهام للأعلى.' },
+      'ا': { pose: [0, 2, 2, 2, 2], rotZ: 0, desc: 'قبضة مغلقة مع رفع الإبهام للأعلى (حرف الألف).' },
+      'ب': { pose: [2, 0, 2, 2, 2], rotZ: 0, desc: 'رفع السبابة للأعلى مع ثني باقي الأصابع.' },
+      'ت': { pose: [2, 0, 0, 2, 2], rotZ: 0, desc: 'رفع السبابة والوسطى معاً للأعلى.' },
+      'ث': { pose: [2, 0, 0, 0, 2], rotZ: 0, desc: 'رفع السبابة والوسطى والبنصر للأعلى.' },
+      'ج': { pose: [1, 1, 1, 1, 1], rotZ: -20, desc: 'تقويس الأصابع جميعاً على شكل حرف الجيم.' },
+      'ح': { pose: [0, 1, 1, 1, 1], rotZ: -15, desc: 'تقويس الأصابع للأمام مع بروز الإبهام.' },
+      'خ': { pose: [2, 1, 2, 2, 2], rotZ: -10, desc: 'تقويس السبابة للأمام مع غلق باقي الأصابع.' },
+      'د': { pose: [1, 0, 2, 2, 2], rotZ: 15, desc: 'رفع السبابة وتقويس الإبهام لتشكيل قوس.' },
+      'ذ': { pose: [0, 0, 2, 2, 2], rotZ: 15, desc: 'مد السبابة والإبهام بزاوية قائمة.' },
+      'ر': { pose: [2, 1, 2, 2, 2], rotZ: 10, desc: 'ثني السبابة نصف ثنية للأمام.' },
+      'ز': { pose: [0, 1, 2, 2, 2], rotZ: 10, desc: 'ثني السبابة نصف ثنية مع مد الإبهام.' },
+      'س': { pose: [2, 0, 0, 0, 0], rotZ: 0, desc: 'رفع الأصابع الأربعة متلاصقة مع ثني الإبهام على الكف.' },
+      'ش': { pose: [0, 0, 0, 0, 0], rotZ: 0, desc: 'فتح جميع الأصابع الخمسة متباعدة قليلاً.' },
+      'ص': { pose: [2, 2, 2, 2, 2], rotZ: 0, desc: 'قبضة مغلقة بإحكام مع وضع الإبهام فوق الأصابع.' },
+      'ض': { pose: [0, 2, 2, 2, 2], rotZ: 12, desc: 'قبضة مغلقة مع إمالة الإبهام للجانب.' },
+      'ط': { pose: [1, 0, 2, 2, 2], rotZ: 0, desc: 'رفع السبابة للأعلى مع ملامسة الإبهام لمنتصفها.' },
+      'ظ': { pose: [1, 0, 0, 2, 2], rotZ: 0, desc: 'رفع السبابة والوسطى مع ملامسة الإبهام.' },
+      'ع': { pose: [1, 1, 2, 2, 2], rotZ: -18, desc: 'تقويس الإبهام والسبابة على شكل حرف C.' },
+      'غ': { pose: [1, 1, 1, 2, 2], rotZ: -18, desc: 'تقويس الإبهام والسبابة والوسطى للأمام.' },
+      'ف': { pose: [1, 1, 0, 0, 0], rotZ: 0, desc: 'ملامسة طرف السبابة للإبهام ورفع باقي الأصابع.' },
+      'ق': { pose: [1, 1, 1, 0, 0], rotZ: 0, desc: 'ملامسة السبابة والوسطى للإبهام ورفع الباقي.' },
+      'ك': { pose: [0, 0, 0, 0, 2], rotZ: 0, desc: 'رفع أربعة أصابع وثني الخنصر للداخل.' },
+      'ل': { pose: [0, 0, 2, 2, 2], rotZ: 0, desc: 'رفع السبابة عمودياً ومد الإبهام أفقياً كحرف L.' },
+      'م': { pose: [2, 1, 1, 1, 2], rotZ: -10, desc: 'ضم رؤوس الأصابع للأسفل.' },
+      'ن': { pose: [2, 1, 2, 2, 2], rotZ: 0, desc: 'تقويس السبابة للأعلى على شكل نصف دائرة.' },
+      'ه': { pose: [1, 1, 1, 1, 1], rotZ: 0, desc: 'ضم أطراف الأصابع الخمسة معاً في دائرة.' },
+      'ة': { pose: [1, 1, 1, 1, 1], rotZ: 0, desc: 'ضم أطراف الأصابع الخمسة معاً (تاء مربوطة).' },
+      'و': { pose: [1, 1, 2, 2, 2], rotZ: 8, desc: 'تشكيل حلقة صغيرة بالسبابة والإبهام.' },
+      'ي': { pose: [2, 2, 2, 2, 0], rotZ: 0, desc: 'رفع إصبع الخنصر فقط للأعلى.' },
+      'ى': { pose: [2, 2, 2, 2, 0], rotZ: 0, desc: 'رفع إصبع الخنصر فقط للأعلى.' }
+    };
+
+    // English ASL Alphabet Finger Poses (A - Z)
+    const ASL_ALPHABET = {
+      'A': { pose: [0, 2, 2, 2, 2], rotZ: 0, desc: 'Closed fist with thumb resting upright against the side.' },
+      'B': { pose: [2, 0, 0, 0, 0], rotZ: 0, desc: 'Four fingers straight up together, thumb tucked across palm.' },
+      'C': { pose: [1, 1, 1, 1, 1], rotZ: -15, desc: 'Curved fingers and thumb forming a C shape.' },
+      'D': { pose: [1, 0, 1, 1, 1], rotZ: 0, desc: 'Index finger pointing up; middle, ring, pinky touch thumb.' },
+      'E': { pose: [2, 1, 1, 1, 1], rotZ: 0, desc: 'Fingers curled down resting on top of tucked thumb.' },
+      'F': { pose: [1, 1, 0, 0, 0], rotZ: 0, desc: 'Index and thumb touch in a circle; three fingers spread up.' },
+      'G': { pose: [0, 0, 2, 2, 2], rotZ: -35, desc: 'Index finger and thumb pointing sideways horizontally.' },
+      'H': { pose: [2, 0, 0, 2, 2], rotZ: -35, desc: 'Index and middle fingers extended sideways together.' },
+      'I': { pose: [2, 2, 2, 2, 0], rotZ: 0, desc: 'Pinky finger straight up, other fingers folded.' },
+      'J': { pose: [2, 2, 2, 2, 0], rotZ: 15, desc: 'Pinky finger up, tracing a J curve in the air.' },
+      'K': { pose: [0, 0, 0, 2, 2], rotZ: 0, desc: 'Index and middle up in a V with thumb placed between them.' },
+      'L': { pose: [0, 0, 2, 2, 2], rotZ: 0, desc: 'Thumb and index finger forming an L shape.' },
+      'M': { pose: [2, 1, 1, 1, 2], rotZ: 0, desc: 'Three fingers folded over the tucked thumb.' },
+      'N': { pose: [2, 1, 1, 2, 2], rotZ: 0, desc: 'Index and middle fingers folded over the thumb.' },
+      'O': { pose: [1, 1, 1, 1, 1], rotZ: 5, desc: 'All fingertips curved to meet the thumb forming an O.' },
+      'P': { pose: [0, 0, 1, 2, 2], rotZ: 25, desc: 'Like K handshape tilted downward.' },
+      'Q': { pose: [0, 0, 2, 2, 2], rotZ: 30, desc: 'Index and thumb pointing downward.' },
+      'R': { pose: [2, 0, 0, 2, 2], rotZ: 5, desc: 'Index and middle fingers crossed upright.' },
+      'S': { pose: [2, 2, 2, 2, 2], rotZ: 0, desc: 'Tight fist with thumb wrapped across the front of fingers.' },
+      'T': { pose: [2, 1, 2, 2, 2], rotZ: 0, desc: 'Thumb tucked under the bent index finger.' },
+      'U': { pose: [2, 0, 0, 2, 2], rotZ: 0, desc: 'Index and middle fingers extended straight up together.' },
+      'V': { pose: [2, 0, 0, 2, 2], rotZ: 0, desc: 'Index and middle fingers separated in a V shape.' },
+      'W': { pose: [2, 0, 0, 0, 2], rotZ: 0, desc: 'Index, middle, and ring fingers spread upward.' },
+      'X': { pose: [2, 1, 2, 2, 2], rotZ: 0, desc: 'Index finger bent like a hook.' },
+      'Y': { pose: [0, 2, 2, 2, 0], rotZ: 0, desc: 'Thumb and pinky extended out (hang loose shape).' },
+      'Z': { pose: [2, 0, 2, 2, 2], rotZ: 12, desc: 'Index finger extended, tracing the letter Z.' }
+    };
+
+    // =========================================================================
+    // 3. UI & NAVIGATION HELPERS
+    // =========================================================================
+    function showToast(msg, type = 'info') {
+      const box = document.getElementById('toastBox');
+      const text = document.getElementById('toastMessage');
+      const icon = document.getElementById('toastIcon');
+      text.textContent = msg;
+      icon.className = type === 'error'
+        ? 'fa-solid fa-triangle-exclamation text-rose-400 text-lg'
+        : 'fa-solid fa-circle-check text-emerald-400 text-lg';
+      box.classList.remove('hidden');
+      setTimeout(() => box.classList.add('hidden'), 3200);
+    }
+
+    function switchTab(tabName) {
+      if (!['translator', 'voice', 'camera', 'dictionary'].includes(tabName)) return;
+      if (tabName !== 'camera' && isCameraActive) toggleCamera();
+      currentTab = tabName;
+      const views = ['translator', 'voice', 'camera', 'dictionary'];
+      views.forEach(v => {
+        document.getElementById(`view-${v}`).classList.add('hidden');
+        const btn = document.getElementById(`tab-${v}`);
+        btn.classList.remove('bg-cyan-500/20', 'text-cyan-300', 'border-cyan-500/40');
+        btn.classList.add('text-slate-400', 'border-transparent');
+      });
+
+      document.getElementById(`view-${tabName}`).classList.remove('hidden');
+      const activeBtn = document.getElementById(`tab-${tabName}`);
+      activeBtn.classList.remove('text-slate-400', 'border-transparent');
+      activeBtn.classList.add('bg-cyan-500/20', 'text-cyan-300', 'border-cyan-500/40');
+
+      if (tabName === 'dictionary') {
+        renderDictionary();
+      }
+      requestAnimationFrame(notifyParentSize);
+    }
+
+    function setSignMode(mode) {
+      currentSignMode = mode;
+      const btnEG = document.getElementById('btnSignEG');
+      const btnASL = document.getElementById('btnSignASL');
+      const badge = document.getElementById('activeSystemBadge');
+
+      if (mode === 'EG') {
+        btnEG.className = 'px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-gradient-to-r from-cyan-500 to-emerald-500 text-slate-950 shadow';
+        btnASL.className = 'px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-300 hover:text-white';
+        badge.textContent = 'مصرية · رسوم تجريبية غير مراجعة';
+      } else {
+        btnASL.className = 'px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-gradient-to-r from-cyan-500 to-emerald-500 text-slate-950 shadow';
+        btnEG.className = 'px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-300 hover:text-white';
+        badge.textContent = 'ASL · unverified demo drawings';
+      }
+
+      renderQuickPhrases();
+      if (document.getElementById('signInputText').value.trim()) {
+        translateInputText();
+      }
+      if (currentTab === 'dictionary') {
+        renderDictionary();
+      }
+    }
+
+    function toggleUILang() {
+      currentUILang = currentUILang === 'ar' ? 'en' : 'ar';
+      document.documentElement.lang = currentUILang;
+      document.documentElement.dir = currentUILang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('uiLangLabel').textContent = currentUILang === 'ar' ? 'EN' : 'عربي';
+
+      const translations = {
+        ar: {
+          tabTranslate: 'اكتب وترجم للإشارة',
+          tabVoice: 'سجّل صوتك علطول',
+          tabCamera: 'معاينة بالكاميرا',
+          tabDict: 'قاموس تجريبي',
+          inputTitle: 'اكتب كلمة لعرض محاكاة لحركة اليد',
+          btnTranslate: 'اعرض المحاكاة',
+          btnSpeak: 'إملاء صوتي',
+          quickTryLabel: 'جرب جمل جاهزة بضغطة واحدة:',
+          sequenceTitle: 'خطوات العرض (كلمة بكلمة وحرف بحرف)',
+          speedLabel: 'سرعة العرض:',
+          voiceBadge: 'إدخال صوتي تجريبي',
+          voiceTitle: 'اتكلم لتحويل كلامك إلى نص ومحاكاة محلية',
+          voiceSubtitle: 'يختلف دعم الميكروفون حسب المتصفح. قد يستخدم المتصفح خدمة خارجية للتعرّف على الكلام؛ الناتج نص تجريبي فقط.',
+          camTitle: 'معاينة الكاميرا فقط',
+          dictTitle: 'قاموس تجريبي للحروف والكلمات'
+        },
+        en: {
+          tabTranslate: 'Text to Sign',
+          tabVoice: 'Experimental speech input',
+          tabCamera: 'Camera preview',
+          tabDict: 'Experimental dictionary',
+          inputTitle: 'Type a word to preview a hand drawing',
+          btnTranslate: 'Show demo',
+          btnSpeak: 'Dictate',
+          quickTryLabel: 'Quick-try ready phrases:',
+          sequenceTitle: 'Sign Sequence (Word & Fingerspelling Steps)',
+          speedLabel: 'Playback Speed:',
+          voiceBadge: 'Experimental speech input',
+          voiceTitle: 'Speak to create text and a local demo',
+          voiceSubtitle: 'Browser microphone support varies. The browser may use an external speech service; the output is only a demo.',
+          camTitle: 'Camera preview only',
+          dictTitle: 'Experimental letters and words dictionary'
+        }
+      };
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[currentUILang][key]) {
+          el.textContent = translations[currentUILang][key];
+        }
+      });
+    }
+
+    function renderQuickPhrases() {
+      const container = document.getElementById('quickPhrasesContainer');
+      const samples = currentSignMode === 'EG'
+        ? ['السلام عليكم', 'عامل ايه', 'شكرا', 'بحبك', 'لو سمحت', 'تمام', 'مساعدة']
+        : ['Hello', 'How are you', 'Thank you', 'I love you', 'Please', 'Water', 'Help'];
+
+      container.innerHTML = samples.map(phrase => `
+        <button
+          onclick="useQuickPhrase('${phrase}')"
+          class="px-3 py-1.5 rounded-xl bg-slate-800/90 hover:bg-cyan-500/20 hover:text-cyan-300 border border-slate-700 text-xs font-bold text-slate-200 transition"
+        >
+          ${phrase}
+        </button>
+      `).join('');
+    }
+
+    function useQuickPhrase(text) {
+      document.getElementById('signInputText').value = text;
+      translateInputText();
+    }
+
+    function clearInput() {
+      document.getElementById('signInputText').value = '';
+      stopPlayback();
+      signSequence = [];
+      document.getElementById('tokensSequenceBox').innerHTML = `
+        <p class="text-slate-500 text-sm w-full text-center">اكتب جملة واضغط ترجم لعرض تسلسل الإشارات هنا...</p>
+      `;
+      document.getElementById('stepCounterBadge').textContent = '0 / 0';
+    }
+
+    // =========================================================================
+    // 4. TEXT-TO-SIGN TRANSLATION ENGINE & SVG HAND ANIMATOR
+    // =========================================================================
+    function normalizeArabic(str) {
+      return str
+        .replace(/[إأآا]/g, 'ا')
+        .replace(/ى/g, 'ي')
+        .replace(/ؤ/g, 'و')
+        .replace(/ئ/g, 'ي')
+        .replace(/[^\u0621-\u064Aa-zA-Z0-9\s]/g, '')
+        .trim();
+    }
+
+    function translateInputText() {
+      const rawText = document.getElementById('signInputText').value.trim();
+      if (!rawText) {
+        showToast('اكتب كلمة أو جملة الأول علشان نترجمها!', 'error');
+        return;
+      }
+
+      stopPlayback();
+      signSequence = [];
+
+      const cleaned = normalizeArabic(rawText).toLowerCase();
+      const words = cleaned.split(/\s+/);
+      let i = 0;
+
+      while (i < words.length) {
+        let matchedPhrase = null;
+        let wordsConsumed = 1;
+
+        // Try matching 3-word, 2-word, then 1-word phrases in Dictionary
+        for (let len = 3; len >= 1; len--) {
+          if (i + len <= words.length) {
+            const candidate = words.slice(i, i + len).join(' ');
+            const found = COMMON_PHRASES_DB.find(item =>
+              item.egVariants.some(v => normalizeArabic(v).toLowerCase() === candidate) ||
+              item.enVariants.some(v => v.toLowerCase() === candidate)
+            );
+            if (found) {
+              matchedPhrase = found;
+              wordsConsumed = len;
+              break;
+            }
+          }
+        }
+
+        if (matchedPhrase) {
+          signSequence.push({
+            type: 'word',
+            label: currentSignMode === 'EG' ? matchedPhrase.ar : matchedPhrase.en,
+            subLabel: `${matchedPhrase.emoji} إشارة كاملة (${matchedPhrase.ar} / ${matchedPhrase.en})`,
+            pose: matchedPhrase.pose,
+            rotZ: matchedPhrase.rotZ || 0,
+            motion: matchedPhrase.motion || 'pulse',
+            desc: currentSignMode === 'EG' ? matchedPhrase.descAr : matchedPhrase.descEn
+          });
+          i += wordsConsumed;
+        } else {
+          // Fingerspell the word letter by letter
+          const word = words[i];
+          for (const char of word) {
+            const upperChar = char.toUpperCase();
+            if (ARABIC_ALPHABET[char]) {
+              const info = ARABIC_ALPHABET[char];
+              signSequence.push({
+                type: 'letter',
+                label: `حرف (${char})`,
+                subLabel: 'تهجئة بالإشارة العربية 🇪🇬',
+                pose: info.pose,
+                rotZ: info.rotZ,
+                motion: 'none',
+                desc: info.desc
+              });
+            } else if (ASL_ALPHABET[upperChar]) {
+              const info = ASL_ALPHABET[upperChar];
+              signSequence.push({
+                type: 'letter',
+                label: `Letter (${upperChar})`,
+                subLabel: 'ASL Fingerspelling 🇺🇸',
+                pose: info.pose,
+                rotZ: info.rotZ,
+                motion: 'none',
+                desc: info.desc
+              });
+            }
+          }
+          i += 1;
+        }
+      }
+
+      if (signSequence.length === 0) {
+        showToast('لم يتم التعرف على حروف صالحة للترجمة.', 'error');
+        return;
+      }
+
+      renderSequenceTokens();
+      currentStepIndex = 0;
+      renderSignStep(0);
+      startPlayback();
+    }
+
+    function renderSequenceTokens() {
+      const box = document.getElementById('tokensSequenceBox');
+      box.innerHTML = signSequence.map((step, idx) => `
+        <button
+          onclick="jumpToStep(${idx})"
+          id="seq-token-${idx}"
+          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-all flex items-center gap-1.5 ${
+            step.type === 'word'
+              ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'
+              : 'bg-slate-800/90 border-slate-700 text-slate-200'
+          }"
+        >
+          <span>${step.label}</span>
+          ${step.type === 'word' ? '<i class="fa-solid fa-star text-[10px] text-amber-400"></i>' : ''}
+        </button>
+      `).join('');
+    }
+
+    function renderSignStep(index) {
+      if (!signSequence[index]) return;
+      const step = signSequence[index];
+
+      // Update Step Counter & Highlights
+      document.getElementById('stepCounterBadge').textContent = `${index + 1} / ${signSequence.length}`;
+      document.querySelectorAll('[id^="seq-token-"]').forEach((el, idx) => {
+        if (idx === index) {
+          el.classList.add('ring-2', 'ring-cyan-400', 'scale-105', 'bg-cyan-500/25');
+        } else {
+          el.classList.remove('ring-2', 'ring-cyan-400', 'scale-105', 'bg-cyan-500/25');
+        }
+      });
+
+      // Update Stage Text
+      document.getElementById('activeCharDisplay').textContent = step.label;
+      document.getElementById('activeSubLabel').textContent = step.subLabel;
+      document.getElementById('gestureInstructionText').textContent = step.desc;
+      document.getElementById('currentSignTypeBadge').textContent =
+        step.type === 'word' ? '✨ إشارة كلمة كاملة' : '🔤 تهجئة حرف';
+
+      // Animate Articulated SVG Hand Fingers
+      // pose = [thumb, index, middle, ring, pinky] -> 0: straight, 1: half-bent, 2: folded
+      const fingerMap = [
+        { id: 'finger-thumb', state: step.pose[0], isThumb: true },
+        { id: 'finger-index', state: step.pose[1], isThumb: false },
+        { id: 'finger-middle', state: step.pose[2], isThumb: false },
+        { id: 'finger-ring', state: step.pose[3], isThumb: false },
+        { id: 'finger-pinky', state: step.pose[4], isThumb: false }
+      ];
+
+      fingerMap.forEach(f => {
+        const el = document.getElementById(f.id);
+        if (!el) return;
+        if (f.isThumb) {
+          if (f.state === 0) {
+            el.style.transform = 'rotate(0deg) scaleY(1)';
+          } else if (f.state === 1) {
+            el.style.transform = 'rotate(-28deg) scaleY(0.85)';
+          } else {
+            el.style.transform = 'rotate(-58deg) scaleY(0.75)';
+          }
+        } else {
+          if (f.state === 0) {
+            el.style.transform = 'scaleY(1) translateY(0px)';
+            el.style.opacity = '1';
+          } else if (f.state === 1) {
+            el.style.transform = 'scaleY(0.62) translateY(18px)';
+            el.style.opacity = '0.92';
+          } else {
+            el.style.transform = 'scaleY(0.32) translateY(34px)';
+            el.style.opacity = '0.78';
+          }
+        }
+      });
+
+      // Hand Rotation & Motion Indicator
+      const handAssembly = document.getElementById('handAssembly');
+      const motionInd = document.getElementById('motionIndicator');
+      handAssembly.style.transform = `rotate(${step.rotZ || 0}deg)`;
+
+      if (step.motion && step.motion !== 'none') {
+        motionInd.setAttribute('opacity', '0.95');
+      } else {
+        motionInd.setAttribute('opacity', '0');
+      }
+    }
+
+    function startPlayback() {
+      if (signSequence.length === 0) return;
+      isPlaying = true;
+      document.getElementById('playPauseIcon').className = 'fa-solid fa-pause';
+      document.getElementById('playPauseLabel').textContent = 'إيقاف مؤقت';
+
+      clearInterval(playbackTimer);
+      playbackTimer = setInterval(() => {
+        if (currentStepIndex < signSequence.length - 1) {
+          currentStepIndex++;
+          renderSignStep(currentStepIndex);
+        } else {
+          stopPlayback();
+        }
+      }, playbackSpeedMs);
+    }
+
+    function stopPlayback() {
+      isPlaying = false;
+      clearInterval(playbackTimer);
+      document.getElementById('playPauseIcon').className = 'fa-solid fa-play';
+      document.getElementById('playPauseLabel').textContent = 'تشغيل';
+    }
+
+    function togglePlayPause() {
+      if (signSequence.length === 0) {
+        translateInputText();
+        return;
+      }
+      if (isPlaying) {
+        stopPlayback();
+      } else {
+        if (currentStepIndex >= signSequence.length - 1) {
+          currentStepIndex = 0;
+        }
+        renderSignStep(currentStepIndex);
+        startPlayback();
+      }
+    }
+
+    function nextSignStep() {
+      stopPlayback();
+      if (currentStepIndex < signSequence.length - 1) {
+        currentStepIndex++;
+        renderSignStep(currentStepIndex);
+      }
+    }
+
+    function prevSignStep() {
+      stopPlayback();
+      if (currentStepIndex > 0) {
+        currentStepIndex--;
+        renderSignStep(currentStepIndex);
+      }
+    }
+
+    function jumpToStep(idx) {
+      stopPlayback();
+      currentStepIndex = idx;
+      renderSignStep(idx);
+    }
+
+    function setPlaybackSpeed(ms, btn) {
+      playbackSpeedMs = ms;
+      document.querySelectorAll('.speed-btn').forEach(b => {
+        b.className = 'speed-btn px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 font-bold';
+      });
+      btn.className = 'speed-btn px-2.5 py-1 rounded-lg bg-cyan-500 text-slate-950 font-bold';
+      if (isPlaying) {
+        startPlayback();
+      }
+    }
+
+    // =========================================================================
+    // 5. INSTANT VOICE-TO-SIGN RECORDER (WEB SPEECH API)
+    // =========================================================================
+    function setVoiceLang(lang) {
+      voiceLang = lang;
+      const btnAR = document.getElementById('btnVoiceAR');
+      const btnEN = document.getElementById('btnVoiceEN');
+      if (lang === 'ar-EG') {
+        btnAR.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-500 text-slate-950 transition';
+        btnEN.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition';
+        setSignMode('EG');
+      } else {
+        btnEN.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-500 text-slate-950 transition';
+        btnAR.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition';
+        setSignMode('ASL');
+      }
+    }
+
+    function initSpeechRecognition() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        showToast('متصفحك لا يدعم التعرف الصوتي المباشر، جرب Chrome أو Edge.', 'error');
+        return null;
+      }
+      const rec = new SpeechRecognition();
+      rec.continuous = false;
+      rec.interimResults = true;
+      rec.lang = voiceLang;
+      return rec;
+    }
+
+    function toggleQuickVoice() {
+      if (isRecording) {
+        stopVoiceRecording();
+        return;
+      }
+      voiceLang = currentSignMode === 'EG' ? 'ar-EG' : 'en-US';
+      startVoiceRecording(false);
+    }
+
+    function toggleDedicatedVoiceRecorder() {
+      if (isRecording) {
+        stopVoiceRecording();
+      } else {
+        startVoiceRecording(true);
+      }
+    }
+
+    function startVoiceRecording(fromDedicatedTab) {
+      recognition = initSpeechRecognition();
+      if (!recognition) return;
+
+      isRecording = true;
+      let finalTranscript = '';
+
+      // UI Updates
+      const quickBtn = document.getElementById('quickMicBtn');
+      const bigBtn = document.getElementById('bigMicBtn');
+      const statusText = document.getElementById('voiceStatusText');
+      const waveContainer = document.getElementById('waveformContainer');
+
+      quickBtn.classList.add('bg-rose-500/20', 'border-rose-500', 'text-rose-300', 'animate-pulse');
+      document.getElementById('quickMicText').textContent = 'جاري الاستماع...';
+
+      bigBtn.classList.remove('from-emerald-400', 'to-cyan-500');
+      bigBtn.classList.add('from-rose-500', 'to-amber-500', 'animate-pulse');
+      statusText.textContent = '🎙️ اتكلم دلوقتي... بنسمعك!';
+      waveContainer.classList.remove('opacity-40');
+
+      waveInterval = setInterval(() => {
+        document.querySelectorAll('.wave-bar').forEach(bar => {
+          const h = Math.floor(Math.random() * 38) + 8;
+          bar.style.height = `${h}px`;
+        });
+      }, 140);
+
+      recognition.onresult = (event) => {
+        let interim = '';
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          const transcript = event.results[i][0].transcript;
+          if (event.results[i].isFinal) {
+            finalTranscript += transcript;
+          } else {
+            interim += transcript;
+          }
+        }
+        const currentText = finalTranscript || interim;
+        document.getElementById('liveVoiceTranscript').textContent = currentText;
+        document.getElementById('signInputText').value = currentText;
+      };
+
+      recognition.onerror = (e) => {
+        stopVoiceRecording();
+        showToast('تعذر التقاط الصوت، تأكد من صلاحية الميكروفون.', 'error');
+      };
+
+      recognition.onend = () => {
+        stopVoiceRecording();
+        const captured = document.getElementById('signInputText').value.trim();
+        if (captured) {
+          document.getElementById('autoRedirectIndicator').classList.remove('hidden');
+          showToast(`تم التقاط: "${captured}" - جاري العرض بالإشارة!`);
+          if (fromDedicatedTab) {
+            setTimeout(() => {
+              switchTab('translator');
+              translateInputText();
+            }, 650);
+          } else {
+            translateInputText();
+          }
+        }
+      };
+
+      recognition.start();
+    }
+
+    function stopVoiceRecording() {
+      isRecording = false;
+      clearInterval(waveInterval);
+      if (recognition) {
+        try { recognition.stop(); } catch (e) {}
+      }
+
+      const quickBtn = document.getElementById('quickMicBtn');
+      quickBtn.classList.remove('bg-rose-500/20', 'border-rose-500', 'text-rose-300', 'animate-pulse');
+      document.getElementById('quickMicText').textContent = 'تحدث للترجمة';
+
+      const bigBtn = document.getElementById('bigMicBtn');
+      bigBtn.classList.add('from-emerald-400', 'to-cyan-500');
+      bigBtn.classList.remove('from-rose-500', 'to-amber-500', 'animate-pulse');
+      document.getElementById('voiceStatusText').textContent = 'اضغط على الميكروفون لبدء التسجيل الفوري';
+      document.getElementById('waveformContainer').classList.add('opacity-40');
+    }
+
+    // =========================================================================
+    // 6. LIVE CAMERA AI SIGN RECOGNITION (WEBCAM + GEMINI MULTIMODAL VISION)
+    // =========================================================================
+    async function toggleCamera() {
+      const video = document.getElementById('webcamVideo');
+      const placeholder = document.getElementById('camPlaceholder');
+      const hud = document.getElementById('camHudOverlay');
+      const btnLabel = document.getElementById('btnToggleCamLabel');
+      const dot = document.getElementById('camLiveDot');
+      const btnAnalyze = document.getElementById('btnAnalyzeSign');
+
+      if (isCameraActive) {
+        if (cameraStream) cameraStream.getTracks().forEach(track => track.stop());
+        cameraStream = null;
+        video.srcObject = null;
+        isCameraActive = false;
+        video.classList.add('hidden');
+        hud.classList.add('hidden');
+        placeholder.classList.remove('hidden');
+        btnLabel.textContent = 'تشغيل الكاميرا';
+        dot.className = 'w-3 h-3 rounded-full bg-slate-600';
+        btnAnalyze.disabled = true;
+        return;
+      }
+
+      try {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('camera unavailable');
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } },
+          audio: false
+        });
+        video.srcObject = cameraStream;
+        await video.play();
+        isCameraActive = true;
+        placeholder.classList.add('hidden');
+        video.classList.remove('hidden');
+        hud.classList.remove('hidden');
+        btnLabel.textContent = 'إيقاف الكاميرا';
+        dot.className = 'w-3 h-3 rounded-full bg-emerald-400 animate-pulse';
+        btnAnalyze.disabled = true;
+        showToast('الكاميرا تعمل للمعاينة فقط. لا يتم تحليل الفيديو أو إرساله.');
+      } catch (_) {
+        showToast('تعذر فتح الكاميرا. استخدم موقع HTTPS واسمح بالكاميرا من المتصفح.', 'error');
+      }
+    }
+
+    function stopCameraOnLeave() {
+      if (cameraStream) cameraStream.getTracks().forEach(track => track.stop());
+      cameraStream = null;
+    }
+    window.addEventListener('pagehide', stopCameraOnLeave);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && isCameraActive) toggleCamera();
+    });
+
+    async function captureAndAnalyzeSign() {
+      showToast('تحليل الإشارة بالكاميرا غير مفعّل على هذا الموقع. الكاميرا للمعاينة فقط.', 'error');
+    }
+
+    function displayCameraRecognitionResult(arText, enText, details) {
+      document.getElementById('detectedArabicText').textContent = arText;
+      document.getElementById('detectedEnglishText').textContent = enText;
+      document.getElementById('detectedDetailsText').textContent = details;
+      lastDetectedSpeechText = currentUILang === 'ar' ? arText : enText;
+
+      // Append to History
+      const historyList = document.getElementById('camHistoryList');
+      if (historyList.querySelector('.text-slate-600')) {
+        historyList.innerHTML = '';
+      }
+      const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      const item = document.createElement('div');
+      item.className = 'flex items-center justify-between bg-slate-950/80 border border-slate-800 px-3 py-2 rounded-xl text-xs';
+      const label = document.createElement('div');
+      const arabic = document.createElement('span');
+      arabic.className = 'font-bold text-emerald-300';
+      arabic.textContent = arText;
+      const divider = document.createElement('span');
+      divider.className = 'text-slate-500 mx-1';
+      divider.textContent = '|';
+      const english = document.createElement('span');
+      english.className = 'text-cyan-300 font-english';
+      english.textContent = enText;
+      label.append(arabic, divider, english);
+      const time = document.createElement('span');
+      time.className = 'text-slate-500 text-[10px]';
+      time.textContent = timeStr;
+      item.append(label, time);
+      historyList.prepend(item);
+    }
+
+    function speakDetectedResult() {
+      const textToSpeak = document.getElementById('detectedArabicText').textContent;
+      if (!textToSpeak || textToSpeak.includes('في انتظار') || textToSpeak.includes('غير متاح') || textToSpeak.includes('لا يوجد')) {
+        showToast('لا يوجد نص معروض لنطقه بعد.', 'error');
+        return;
+      }
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(textToSpeak);
+        utterance.lang = 'ar-SA';
+        window.speechSynthesis.speak(utterance);
+      } else {
+        showToast('المتصفح لا يدعم النطق الصوتي.', 'error');
+      }
+    }
+
+    // =========================================================================
+    // 7. DUAL DICTIONARY BROWSER (EGYPTIAN & ENGLISH SIGN DICTIONARY)
+    // =========================================================================
+    function setDictCategory(cat, btn) {
+      dictCategory = cat;
+      document.querySelectorAll('.dict-cat-btn').forEach(b => {
+        b.className = 'dict-cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition';
+      });
+      btn.className = 'dict-cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-cyan-500 text-slate-950 transition';
+      renderDictionary();
+    }
+
+    function renderDictionary() {
+      const grid = document.getElementById('dictionaryGrid');
+      const query = document.getElementById('dictSearchInput').value.trim().toLowerCase();
+      let items = [];
+
+      // Combine Phrases + Alphabets
+      COMMON_PHRASES_DB.forEach(p => {
+        items.push({
+          titleAr: p.ar,
+          titleEn: p.en,
+          category: p.category,
+          badge: 'كلمة / عبارة',
+          emoji: p.emoji,
+          desc: currentSignMode === 'EG' ? p.descAr : p.descEn,
+          playText: currentSignMode === 'EG' ? p.ar : p.en
+        });
+      });
+
+      Object.entries(ARABIC_ALPHABET).forEach(([letter, info]) => {
+        if (['ا', 'ى', 'ة'].includes(letter)) return;
+        items.push({
+          titleAr: `حرف ${letter}`,
+          titleEn: `Arabic Letter (${letter})`,
+          category: 'alphabet_ar',
+          badge: 'أبجدية مصرية 🇪🇬',
+          emoji: '✋',
+          desc: info.desc,
+          playText: letter
+        });
+      });
+
+      Object.entries(ASL_ALPHABET).forEach(([letter, info]) => {
+        items.push({
+          titleAr: `حرف ${letter} الإنجليزي`,
+          titleEn: `ASL Letter ${letter}`,
+          category: 'alphabet_en',
+          badge: 'ASL 🇺🇸',
+          emoji: '🤟',
+          desc: info.desc,
+          playText: letter
+        });
+      });
+
+      // Filter by category & search query
+      const filtered = items.filter(item => {
+        const matchesCat = dictCategory === 'all' || item.category === dictCategory;
+        const matchesQuery =
+          !query ||
+          item.titleAr.toLowerCase().includes(query) ||
+          item.titleEn.toLowerCase().includes(query) ||
+          item.desc.toLowerCase().includes(query);
+        return matchesCat && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-10 text-slate-500">
+            لا توجد نتائج مطابقة لبحثك.
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <div
+          onclick="playFromDictionary('${item.playText}')"
+          class="cursor-pointer group rounded-2xl bg-slate-950/85 hover:bg-slate-900 border border-slate-800 hover:border-cyan-500/50 p-4 transition-all flex flex-col justify-between"
+        >
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-2xl">${item.emoji}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-800 text-cyan-300 border border-slate-700">
+                ${item.badge}
+              </span>
+            </div>
+            <h3 class="text-base font-extrabold text-white group-hover:text-cyan-300 transition">
+              ${item.titleAr}
+            </h3>
+            <p class="text-xs font-bold text-emerald-400 font-english mb-2">
+              ${item.titleEn}
+            </p>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              ${item.desc}
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs font-bold text-cyan-400">
+            <span>اعرض رسماً تجريبياً</span>
+            <i class="fa-solid fa-play-circle text-base group-hover:scale-110 transition"></i>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function playFromDictionary(text) {
+      switchTab('translator');
+      document.getElementById('signInputText').value = text;
+      translateInputText();
+    }
+
+    // =========================================================================
+    // 8. INITIALIZATION ON LOAD
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderQuickPhrases();
+      renderDictionary();
+      // Load default welcoming sign
+      document.getElementById('signInputText').value = 'السلام عليكم';
+      translateInputText();
+      stopPlayback();
+      if ('ResizeObserver' in window) new ResizeObserver(() => requestAnimationFrame(notifyParentSize)).observe(document.body);
+      window.addEventListener('resize', notifyParentSize);
+      requestAnimationFrame(notifyParentSize);
+      setTimeout(notifyParentSize, 350);
+    });
+  </script>
+</body>
+</html>
