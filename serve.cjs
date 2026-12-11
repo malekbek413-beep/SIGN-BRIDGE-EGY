@@ -9,11 +9,13 @@ const PORT = Number(process.env.PORT) || 8002;
 const HOST = process.env.HOST || "0.0.0.0";
 const API_KEY = process.env.GEMINI_API_KEY || "";
 const MODEL = process.env.GEMINI_MODEL || "gemini-3.8-flash";
+const VISION_MODEL = process.env.GEMINI_VISION_MODEL || MODEL;
 const API_URL = "https://generativelanguage.googleapis.com/v1beta/interactions";
 const SITE_ORIGIN = (process.env.SITE_ORIGIN || "").replace(/\/+$/, "");
 const WINDOW_MS = 60_000;
 const REQUESTS_PER_WINDOW = 12;
 const BODY_LIMIT = 8_000;
+const VISION_BODY_LIMIT = 1_400_000;
 const requestTimes = new Map();
 
 const mime = {
@@ -72,13 +74,13 @@ function rateAllowed(request) {
   return true;
 }
 
-function readJson(request) {
+function readJson(request, limit = BODY_LIMIT) {
   return new Promise((resolve, reject) => {
     let body = "";
     let size = 0;
     request.on("data", (chunk) => {
       size += chunk.length;
-      if (size > BODY_LIMIT) {
+      if (size > limit) {
         reject(new Error("body too large"));
         request.resume();
         return;
@@ -195,6 +197,93 @@ async function chat(request, response) {
   }
 }
 
+async function analyzeVision(request, response) {
+  if (!API_KEY) {
+    sendJson(response, 503, { error: "assistant_not_configured" });
+    return;
+  }
+  if (!rateAllowed(request)) {
+    sendJson(response, 429, { error: "rate_limited" });
+    return;
+  }
+  let body;
+  try {
+    body = await readJson(request, VISION_BODY_LIMIT);
+  } catch (error) {
+    sendJson(response, error.message === "body too large" ? 413 : 400, { error: "invalid_request" });
+    return;
+  }
+  const mimeType = body && body.mimeType;
+  const imageData = body && body.imageData;
+  const allowedTypes = new Set(["image/jpeg", "image/png", "image/webp"]);
+  const validBase64 = typeof imageData === "string" && /^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(imageData);
+  if (!allowedTypes.has(mimeType) || !validBase64 || Buffer.from(imageData, "base64").byteLength > 900_000) {
+    sendJson(response, 400, { error: "invalid_image" });
+    return;
+  }
+
+  const prompt = [
+    "You are a cautious visual-learning demo for children. Inspect only the visible hand pose in this single image.",
+    "Do not claim to translate Egyptian Sign Language or ASL reliably. Do not invent a sign meaning from a generic gesture.",
+    "Only identify a common hand pose when it is clearly visible. Otherwise set arabic to 'غير واضح' and english to 'Unclear'.",
+    "Do not describe the child's identity, age, appearance, feelings, or surroundings. Keep the explanation short and kind.",
+    "Return strict JSON with string keys arabic, english, explanation. Explain in Arabic that this is an experimental visual guess, not a verified sign translation."
+  ].join(" ");
+  const payload = {
+    contents: [{
+      role: "user",
+      parts: [
+        { text: prompt },
+        { inlineData: { mimeType, data: imageData } }
+      ]
+    }],
+    generationConfig: {
+      responseMimeType: "application/json",
+      responseSchema: {
+        type: "OBJECT",
+        properties: {
+          arabic: { type: "STRING" },
+          english: { type: "STRING" },
+          explanation: { type: "STRING" }
+        },
+        required: ["arabic", "english", "explanation"]
+      },
+      maxOutputTokens: 180
+    }
+  };
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 30_000);
+  try {
+    const upstream = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(VISION_MODEL)}:generateContent`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-goog-api-key": API_KEY },
+      body: JSON.stringify(payload),
+      signal: controller.signal
+    });
+    if (!upstream.ok) {
+      sendJson(response, 502, { error: "vision_unavailable" });
+      return;
+    }
+    const data = await upstream.json();
+    const raw = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text;
+    let result;
+    try { result = JSON.parse(raw || ""); } catch (_) { result = null; }
+    if (!result || typeof result.arabic !== "string" || typeof result.english !== "string" || typeof result.explanation !== "string") {
+      sendJson(response, 502, { error: "empty_vision_response" });
+      return;
+    }
+    sendJson(response, 200, {
+      arabic: result.arabic.slice(0, 120),
+      english: result.english.slice(0, 120),
+      explanation: result.explanation.slice(0, 300)
+    });
+  } catch (_) {
+    sendJson(response, 502, { error: "vision_unavailable" });
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
 function publicFile(urlPath) {
   let pathname;
   try {
@@ -227,6 +316,10 @@ const server = http.createServer(async (request, response) => {
   }
   if (request.method === "POST" && url.pathname === "/api/chat") {
     await chat(request, response);
+    return;
+  }
+  if (request.method === "POST" && url.pathname === "/api/vision") {
+    await analyzeVision(request, response);
     return;
   }
   if (url.pathname.startsWith("/api/")) {
@@ -265,3 +358,4 @@ const server = http.createServer(async (request, response) => {
 server.listen(PORT, HOST, () => {
   console.log("SIGN BRIDGE EGY running on port " + PORT + (API_KEY ? " with AI enabled." : " in demo assistant mode."));
 });
+
