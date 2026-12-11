@@ -112,7 +112,7 @@ img { display: block; max-width: 100%; }
   background: #fbf9ff; box-shadow: 0 25px 70px rgba(2, 0, 7, .55), 0 0 35px rgba(167, 106, 255, .17);
   animation: gentleFloat 6s ease-in-out infinite;
 }
-.mascot-frame img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.mascot-frame img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
 .mascot-frame figcaption { position: absolute; inset-inline: 13px; bottom: 12px; display: flex; justify-content: space-between; pointer-events: none; }
 .mascot-frame figcaption span {
   padding: 6px 11px; border: 1px solid rgba(255, 255, 255, .58); border-radius: 9px;
@@ -162,7 +162,7 @@ img { display: block; max-width: 100%; }
 }
 .assistant-side { display: flex; flex-direction: column; padding: 24px 21px; border-inline-end: 1px solid var(--line); background: linear-gradient(150deg, rgba(108, 64, 167, .22), rgba(11, 9, 20, .62) 72%); }
 .side-image-wrap { position: relative; overflow: hidden; border: 1px solid rgba(216, 199, 255, .42); border-radius: 15px; background: #fff; }
-.side-image-wrap img { width: 100%; aspect-ratio: 1.46 / 1; object-fit: cover; }
+.side-image-wrap img { width: 100%; height: auto; aspect-ratio: 1.46 / 1; object-fit: cover; }
 .online-indicator { position: absolute; inset-inline-start: 10px; bottom: 9px; width: 9px; height: 9px; border: 2px solid white; border-radius: 50%; background: #70e2a9; }
 .side-kicker { display: block; margin-top: 18px; color: #baa5df; font-size: 10px; font-weight: 700; }
 .side-copy h3 { margin: 2px 0 3px; font-size: 20px; font-weight: 900; }
@@ -220,7 +220,7 @@ img { display: block; max-width: 100%; }
 .quiz-card { display: grid; grid-template-columns: 310px minmax(0, 1fr); overflow: hidden; border: 1px solid var(--line-strong); border-radius: 22px; background: var(--panel); box-shadow: 0 22px 60px rgba(0, 0, 0, .25); backdrop-filter: blur(13px); }
 .quiz-guide { display: flex; flex-direction: column; padding: 24px 23px; border-inline-end: 1px solid var(--line); background: linear-gradient(155deg, rgba(85, 47, 146, .28), rgba(16, 12, 26, .68)); }
 .guide-photo { position: relative; overflow: hidden; border: 1px solid rgba(221, 202, 255, .38); border-radius: 14px; background: #fff; }
-.guide-photo img { width: 100%; aspect-ratio: 1.5 / 1; object-fit: cover; }
+.guide-photo img { width: 100%; height: auto; aspect-ratio: 1.5 / 1; object-fit: cover; }
 .guide-badge { position: absolute; inset-inline-start: 9px; bottom: 8px; padding: 5px 8px; border-radius: 8px; color: white; background: rgba(29, 13, 57, .8); font: 800 9px "Outfit", sans-serif; letter-spacing: .04em; }
 .guide-speech { position: relative; min-height: 83px; margin-top: 16px; padding: 12px; border: 1px solid rgba(184, 155, 222, .2); border-radius: 12px; background: rgba(47, 35, 65, .42); }
 .guide-speech p { margin: 0; color: #e3d8f0; font-size: 11px; line-height: 1.9; }
