@@ -437,7 +437,16 @@
       if (transcript) chatInput.value = cleanText(transcript);
       chatInput.focus();
     };
-    recognition.onerror = () => showToast("ماقدرتش ألتقط الكلام. جرّب تكتب سؤالك.");
+    recognition.onerror = (event) => {
+      const messages = {
+        network: "تعذّر اتصال خدمة الإملاء الصوتي في المتصفح. جرّب Chrome أو Edge، أو اكتب سؤالك بدل الإملاء.",
+        "not-allowed": "اسمح للمتصفح باستخدام الميكروفون، ثم جرّب مرة أخرى.",
+        "service-not-allowed": "خدمة الإملاء الصوتي غير متاحة لهذا الموقع أو المتصفح. اكتب سؤالك بدلًا منها.",
+        "audio-capture": "لم يتم العثور على ميكروفون يعمل على هذا الجهاز.",
+        "no-speech": "لم نسمع كلامًا واضحًا. قرّب الميكروفون وتحدث مرة أخرى."
+      };
+      showToast(messages[event.error] || "ماقدرتش ألتقط الكلام. جرّب تكتب سؤالك.");
+    };
     recognition.onend = () => {
       listening = false;
       byId("voiceButton").classList.remove("listening");
