@@ -1,0 +1,12 @@
+{
+  "name": "sign-bridge-egy",
+  "version": "2.0.0",
+  "private": true,
+  "description": "SIGN BRIDGE EGY child-friendly sign-language learning site",
+  "scripts": {
+    "start": "node serve.cjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
