@@ -509,8 +509,9 @@
     if (event.source !== signBotFrame.contentWindow || event.origin !== window.location.origin) return;
     if (!event.data || event.data.type !== "signbot:resize") return;
     const height = Number(event.data.height);
-    if (Number.isFinite(height)) signBotFrame.style.height = Math.min(Math.max(height + 8, 700), 10000) + "px";
+    if (Number.isFinite(height)) signBotFrame.style.height = Math.min(Math.max(height + 8, 480), 10000) + "px";
   });
 
   configureChatService();
 })();
+
