@@ -11,6 +11,29 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=20261211-9">
   <style>.brand-logo{display:block;width:min(320px,34vw);height:auto;max-height:62px;object-fit:contain}.footer-brand .brand-logo{width:min(260px,30vw);max-height:48px}@media(max-width:760px){.brand-logo{width:min(190px,34vw);max-height:45px}.footer-brand .brand-logo{width:min(180px,42vw);max-height:40px}}</style>
+  <style>
+  .video-library{padding-top:82px}
+  .video-feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .video-feature-card,.video-playlist-panel,.video-topics{overflow:hidden;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,rgba(39,27,58,.88),rgba(17,12,28,.94));box-shadow:0 16px 45px rgba(0,0,0,.16)}
+  .video-frame{position:relative;aspect-ratio:16/9;background:#080611}
+  .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .video-card-copy{padding:15px 17px 18px}
+  .video-tag{display:inline-flex;padding:5px 10px;border:1px solid rgba(66,205,255,.22);border-radius:99px;background:rgba(34,178,232,.1);color:#69d9ff;font-size:10px;font-weight:800}
+  .video-card-copy h3,.playlist-heading h3{margin:9px 0 5px;font-size:16px}
+  .video-card-copy p,.playlist-heading p{margin:0;color:var(--muted,#b8adca);font-size:12px;line-height:1.8}
+  .video-playlist-panel{margin-top:22px;padding:18px}
+  .playlist-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:15px}
+  .playlist-heading a{flex:none;color:#69d9ff;font-size:12px;font-weight:800}
+  .playlist-frame{border-radius:14px;overflow:hidden}
+  .video-topics{margin-top:20px;padding:20px}
+  .video-topics h3{margin:0 0 14px;font-size:16px}
+  .video-topic-links{display:flex;flex-wrap:wrap;gap:10px}
+  .video-topic-links a{padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.035);color:#eee8f8;font-size:12px;font-weight:700;transition:.2s}
+  .video-topic-links a:hover{border-color:rgba(66,205,255,.55);background:rgba(34,178,232,.1);transform:translateY(-2px)}
+  .video-note{margin:12px 4px 0;color:var(--muted,#b8adca);font-size:10px;line-height:1.9}
+  @media(max-width:850px){.video-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:580px){.video-library{padding-top:62px}.video-feature-grid{grid-template-columns:1fr;gap:12px}.video-playlist-panel,.video-topics{padding:12px;border-radius:15px}.playlist-heading{align-items:flex-start;flex-direction:column;gap:8px}.video-card-copy h3{font-size:14px}.video-card-copy p{font-size:10px}.video-topic-links{gap:7px}.video-topic-links a{font-size:10px;padding:8px 10px}}
+</style>
 </head>
 <body>
   <header class="site-header">
@@ -23,6 +46,7 @@
       <a href="#buddy">المساعد</a>
       <a href="#sign-tools">أدوات الإشارة</a>
       <a href="#quiz">التحدّي</a>
+      <a href="#videos">قسم الفيديوهات</a>
     </nav>
     <a class="header-cta" href="#buddy">ابدأ التعلّم <span aria-hidden="true">←</span></a>
   </header>
@@ -175,6 +199,49 @@
           <button class="button button-primary quiz-action" id="quizAction" type="button">ابدأ التحدّي <span aria-hidden="true">←</span></button>
         </div>
       </div>
+    </section>
+
+
+    <section class="video-library page-width" id="videos">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span> اتفرّج واتعلّم</div>
+          <h2>قسم الفيديوهات <span class="heading-emoji" aria-hidden="true">🎬</span></h2>
+          <p>مكتبة كبيرة لفيديوهات تعليم لغة الإشارة المصرية. اختار درس وشاهده هنا مباشرة من الموقع.</p>
+        </div>
+      </div>
+      <div class="video-feature-grid">
+        <article class="video-feature-card">
+          <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/Dhtc3adw1yY?rel=0" title="تعلم لغة الإشارة من الصفر - المحاضرة الثانية" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+          <div class="video-card-copy"><span class="video-tag">للمبتدئين</span><h3>تعلم لغة الإشارة من الصفر</h3><p>كورس للمبتدئين، ومن موضوعاته الأرقام المصرية.</p></div>
+        </article>
+        <article class="video-feature-card">
+          <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/dBBYbFmT55c?rel=0" title="كورس لغة الإشارة المجاني - المحاضرة التاسعة" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+          <div class="video-card-copy"><span class="video-tag">كورس كامل</span><h3>كورس لغة الإشارة المجاني</h3><p>المحاضرة التاسعة من سلسلة تعليمية على قناة هحببك في الإشارة.</p></div>
+        </article>
+        <article class="video-feature-card">
+          <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/S1xUuWKVNtg?rel=0" title="لغة الإشارة - المنتور" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+          <div class="video-card-copy"><span class="video-tag">أساسيات</span><h3>مبادئ لغة الإشارة</h3><p>مقدمة لمفردات الحياة اليومية والحروف والألوان والأرقام.</p></div>
+        </article>
+      </div>
+      <div class="video-playlist-panel">
+        <div class="playlist-heading"><div><span class="video-tag">مكتبة كبيرة</span><h3>فيديوهات قناة «هحببك في الإشارة»</h3><p>قائمة فيديوهات القناة التعليمية؛ اختار أي فيديو من القائمة وشغّله داخل الموقع.</p></div><a href="https://www.youtube.com/@ha7bbk.fe.elashara" target="_blank" rel="noopener noreferrer">زيارة القناة ↗</a></div>
+        <div class="video-frame playlist-frame"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UUy_4NYfoaswkgmztSTOFSwg&rel=0" title="قائمة فيديوهات قناة هحببك في الإشارة" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+      </div>
+      <div class="video-topics">
+        <h3>دور على الدرس اللي محتاجه</h3>
+        <div class="video-topic-links">
+          <a href="https://www.youtube.com/results?search_query=لغة+الإشارة+المصرية+الحروف+الأبجدية" target="_blank" rel="noopener noreferrer">🔤 الحروف الأبجدية</a>
+          <a href="https://www.youtube.com/results?search_query=لغة+الإشارة+المصرية+الأرقام" target="_blank" rel="noopener noreferrer">🔢 الأرقام</a>
+          <a href="https://www.youtube.com/results?search_query=لغة+الإشارة+المصرية+الألوان" target="_blank" rel="noopener noreferrer">🎨 الألوان</a>
+          <a href="https://www.youtube.com/results?search_query=لغة+الإشارة+المصرية+أيام+الأسبوع" target="_blank" rel="noopener noreferrer">📅 أيام الأسبوع</a>
+          <a href="https://www.youtube.com/results?search_query=لغة+الإشارة+المصرية+العائلة" target="_blank" rel="noopener noreferrer">👨‍👩‍👧 العائلة</a>
+          <a href="https://www.youtube.com/results?search_query=لغة+الإشارة+المصرية+كلمات+وجمل+للمبتدئين" target="_blank" rel="noopener noreferrer">💬 كلمات وجمل</a>
+          <a href="https://www.youtube.com/results?search_query=لغة+الإشارة+المصرية+الفواكه+والخضروات" target="_blank" rel="noopener noreferrer">🍎 الفواكه والخضروات</a>
+          <a href="https://www.youtube.com/results?search_query=لغة+الإشارة+المصرية+المدرسة+المواد+الدراسية" target="_blank" rel="noopener noreferrer">🎒 المدرسة والدراسة</a>
+        </div>
+      </div>
+      <p class="video-note">الفيديوهات مقدّمة من أصحابها على YouTube وتُعرض من خلال مشغّل YouTube الرسمي. قد تختلف بعض الإشارات بين البلدان؛ هذا القسم يركّز على المحتوى المصري قدر الإمكان.</p>
     </section>
 
     <section class="closing-callout page-width">
